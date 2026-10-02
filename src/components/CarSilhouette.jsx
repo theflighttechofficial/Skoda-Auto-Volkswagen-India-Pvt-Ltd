@@ -1,3 +1,5 @@
+import { CommercialVehicle, COMMERCIAL_SHAPES } from "./CommercialVehicle";
+
 // Reusable studio car silhouette SVG, painted with a given color and accent.
 // `shape` picks distinct body proportions per real body-type category so
 // different models actually look different — not every car sharing one of
@@ -91,6 +93,37 @@ export const CarSilhouette = ({
   // "in reverse" nose-first the wrong way.
   facingRight = false,
 }) => {
+  if (COMMERCIAL_SHAPES.includes(shape)) {
+    return (
+      <svg viewBox="0 0 800 360" className={`w-full h-full drop-shadow-2xl transition-all duration-500 select-none ${className}`}>
+        <defs>
+          <linearGradient id="bodyPaintGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor={colorHex} stopOpacity="1" />
+            <stop offset="60%" stopColor={colorHex} stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#09090b" stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id="roofTone" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor={colorHex} />
+            <stop offset="100%" stopColor={colorHex} stopOpacity="0.9" />
+          </linearGradient>
+          <linearGradient id="glassGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#0284c7" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#0f172a" stopOpacity="0.8" />
+          </linearGradient>
+          <radialGradient id="wheelRimGradient">
+            <stop offset="65%" stopColor="#27272a" />
+            <stop offset="85%" stopColor="#71717a" />
+            <stop offset="100%" stopColor="#09090b" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="400" cy="300" rx="330" ry="24" fill="#000000" opacity="0.5" filter="blur(12px)" />
+        <g transform={facingRight ? "scale(-1,1) translate(-800,0)" : undefined}>
+          <CommercialVehicle kind={shape} accent={accentHex} />
+        </g>
+      </svg>
+    );
+  }
+
   const resolvedShape = SHAPE_PATHS[shape] ? shape : isSedan ? "sedan" : "suv";
   const s = SHAPE_PATHS[resolvedShape];
   const [wheelFrontX, wheelRearX] = s.wheelX;
@@ -109,7 +142,7 @@ export const CarSilhouette = ({
         </linearGradient>
         <radialGradient id="cs-wheelRim">
           <stop offset="65%" stopColor="#27272a" />
-          <stop offset="85%" stopColor="#71717a" />
+          <stop offset="85%" stopColor="var(--color-zinc-500)" />
           <stop offset="100%" stopColor="#09090b" />
         </radialGradient>
         <linearGradient id="cs-roofTone" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -122,8 +155,8 @@ export const CarSilhouette = ({
 
       <g transform={facingRight ? "scale(-1,1) translate(-800,0)" : undefined}>
         <g>
-          <path d={s.body} fill="url(#cs-bodyPaint)" stroke="#3f3f46" strokeWidth="2" />
-          <path d={s.roof} fill="url(#cs-roofTone)" stroke="#27272a" strokeWidth="2" />
+          <path d={s.body} fill="url(#cs-bodyPaint)" stroke="var(--color-zinc-700)" strokeWidth="2" />
+          <path d={s.roof} fill="url(#cs-roofTone)" stroke="var(--color-zinc-800)" strokeWidth="2" />
           <path d={s.glassL} fill="url(#cs-glass)" />
           <path d={s.glassR} fill="url(#cs-glass)" />
           {s.glassRear && <path d={s.glassRear} fill="url(#cs-glass)" />}
@@ -133,14 +166,14 @@ export const CarSilhouette = ({
         </g>
 
         <g>
-          <circle cx={wheelFrontX} cy="250" r="42" fill="#09090b" stroke="#27272a" strokeWidth="4" />
-          <circle cx={wheelFrontX} cy="250" r="30" fill="url(#cs-wheelRim)" stroke="#52525b" strokeWidth="2" />
+          <circle cx={wheelFrontX} cy="250" r="42" fill="#09090b" stroke="var(--color-zinc-800)" strokeWidth="4" />
+          <circle cx={wheelFrontX} cy="250" r="30" fill="url(#cs-wheelRim)" stroke="var(--color-zinc-600)" strokeWidth="2" />
           <circle cx={wheelFrontX} cy="250" r="10" fill="#18181b" />
           <circle cx={wheelFrontX} cy="235" r="5" fill={accentHex} />
         </g>
         <g>
-          <circle cx={wheelRearX} cy="250" r="42" fill="#09090b" stroke="#27272a" strokeWidth="4" />
-          <circle cx={wheelRearX} cy="250" r="30" fill="url(#cs-wheelRim)" stroke="#52525b" strokeWidth="2" />
+          <circle cx={wheelRearX} cy="250" r="42" fill="#09090b" stroke="var(--color-zinc-800)" strokeWidth="4" />
+          <circle cx={wheelRearX} cy="250" r="30" fill="url(#cs-wheelRim)" stroke="var(--color-zinc-600)" strokeWidth="2" />
           <circle cx={wheelRearX} cy="250" r="10" fill="#18181b" />
           <circle cx={wheelRearX} cy="235" r="5" fill={accentHex} />
         </g>

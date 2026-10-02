@@ -24,7 +24,7 @@ export const ChassisMockup = ({
             : "M 85 180 C 85 145, 115 132, 155 130 L 220 108 C 255 88, 300 80, 350 80 L 450 80 C 500 80, 545 88, 580 108 L 645 130 C 685 132, 715 145, 715 180 C 715 215, 685 228, 645 230 L 580 252 C 545 272, 500 280, 450 280 L 350 280 C 300 280, 255 272, 220 252 L 155 230 C 115 228, 85 215, 85 180 Z"
         }
         fill="none"
-        stroke="#52525b"
+        stroke="var(--color-zinc-600)"
         strokeWidth="2"
         strokeDasharray="6 5"
       />
@@ -50,8 +50,8 @@ export const ChassisMockup = ({
       </text>
 
       {/* Engine bay (front) */}
-      <rect x="190" y="150" width="90" height="60" rx="8" fill="#3f3f46" stroke="#71717a" strokeWidth="1.5" />
-      <text x="235" y="182" textAnchor="middle" fill="#d4d4d8" fontSize="10" fontWeight="700">
+      <rect x="190" y="150" width="90" height="60" rx="8" fill="#3f3f46" stroke="var(--color-zinc-500)" strokeWidth="1.5" />
+      <text x="235" y="182" textAnchor="middle" fill="var(--color-zinc-300)" fontSize="10" fontWeight="700">
         ENGINE
       </text>
 
@@ -59,8 +59,8 @@ export const ChassisMockup = ({
       <rect x="280" y="173" width="220" height="14" fill="#27272a" />
 
       {/* Fuel tank / underbody (rear-center) */}
-      <ellipse cx="560" cy="180" rx="40" ry="22" fill="#3f3f46" stroke="#71717a" strokeWidth="1.5" />
-      <text x="560" y="184" textAnchor="middle" fill="#d4d4d8" fontSize="9" fontWeight="700">
+      <ellipse cx="560" cy="180" rx="40" ry="22" fill="#3f3f46" stroke="var(--color-zinc-500)" strokeWidth="1.5" />
+      <text x="560" y="184" textAnchor="middle" fill="var(--color-zinc-300)" fontSize="9" fontWeight="700">
         FUEL
       </text>
 
@@ -82,16 +82,16 @@ export const ChassisMockup = ({
         { cx: 605, cy: 215, label: "RR" },
       ].map((w) => (
         <g key={w.label}>
-          <rect x={w.cx - 14} y={w.cy - 26} width="28" height="52" rx="8" fill="#18181b" stroke="#52525b" strokeWidth="2" />
+          <rect x={w.cx - 14} y={w.cy - 26} width="28" height="52" rx="8" fill="#18181b" stroke="var(--color-zinc-600)" strokeWidth="2" />
           <rect x={w.cx - 8} y={w.cy - 18} width="16" height="36" rx="5" fill="#27272a" />
         </g>
       ))}
 
       {/* Suspension links */}
-      <line x1="195" y1="171" x2="240" y2="171" stroke="#71717a" strokeWidth="3" strokeLinecap="round" />
-      <line x1="195" y1="189" x2="240" y2="189" stroke="#71717a" strokeWidth="3" strokeLinecap="round" />
-      <line x1="605" y1="171" x2="560" y2="171" stroke="#71717a" strokeWidth="3" strokeLinecap="round" />
-      <line x1="605" y1="189" x2="560" y2="189" stroke="#71717a" strokeWidth="3" strokeLinecap="round" />
+      <line x1="195" y1="171" x2="240" y2="171" stroke="var(--color-zinc-500)" strokeWidth="3" strokeLinecap="round" />
+      <line x1="195" y1="189" x2="240" y2="189" stroke="var(--color-zinc-500)" strokeWidth="3" strokeLinecap="round" />
+      <line x1="605" y1="171" x2="560" y2="171" stroke="var(--color-zinc-500)" strokeWidth="3" strokeLinecap="round" />
+      <line x1="605" y1="189" x2="560" y2="189" stroke="var(--color-zinc-500)" strokeWidth="3" strokeLinecap="round" />
 
       {/* Platform label plate */}
       <g transform="translate(400 305)">

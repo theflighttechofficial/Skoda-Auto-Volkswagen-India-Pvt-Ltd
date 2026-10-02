@@ -13,7 +13,33 @@ export function formatRupees(amount) {
   return `₹${Math.round(amount).toLocaleString("en-IN")}`;
 }
 
+export function isCommercialModel(model) {
+  return /tractor|truck|bus|coach/i.test(model?.bodyType || "");
+}
+
+const isBus = (model) => /bus|coach/i.test(model?.bodyType || "");
+
 export function getWheelOptions(model, variant) {
+  if (isCommercialModel(model)) {
+    return [
+      { id: "standard", name: "22.5-inch steel wheels", priceDelta: 0, description: "Factory-fitted tubeless steel rims on every axle" },
+      {
+        id: "aluminium",
+        name: "22.5-inch forged aluminium wheels",
+        priceDelta: 145000,
+        description: isBus(model)
+          ? "Lighter rims that free up payload and reduce unsprung weight"
+          : "Saves roughly 15–20 kg per wheel position, adding legal payload",
+      },
+      {
+        id: "tpms",
+        name: "Steel wheels + tyre pressure monitoring",
+        priceDelta: 60000,
+        description: "Per-tyre pressure and temperature sensors shown on the dash",
+      },
+    ];
+  }
+
   const baseWheel =
     variant.exteriorHighlights?.find((h) => /alloy wheel/i.test(h)) ||
     `${model.bodyType?.includes("SUV") ? "17-inch" : "16-inch"} alloy wheels`;
@@ -35,6 +61,24 @@ export function getWheelOptions(model, variant) {
 }
 
 export function getInteriorOptions(model, variant) {
+  if (isCommercialModel(model)) {
+    if (isBus(model)) {
+      return /coach/i.test(model.bodyType)
+        ? [
+            { id: "classic", name: "Standard reclining coach seats", priceDelta: 0, description: variant.interiorHighlights?.[0] || "Fabric reclining seats with overhead racks" },
+            { id: "two-tone", name: "Premium seats with USB charging", priceDelta: 240000, description: "Wider recliners, leg rests and a USB port at every seat" },
+          ]
+        : [
+            { id: "classic", name: "Standard city-bus seating", priceDelta: 0, description: variant.interiorHighlights?.[0] || "Low-floor layout with standee area" },
+            { id: "two-tone", name: "Accessibility pack", priceDelta: 120000, description: "Wheelchair ramp, kneeling suspension control and priority seats" },
+          ];
+    }
+    return [
+      { id: "classic", name: "Standard cab trim", priceDelta: 0, description: variant.interiorHighlights?.[0] || "Fabric trim with air-suspended driver seat" },
+      { id: "two-tone", name: "Long-haul comfort pack", priceDelta: 85000, description: "Premium driver seat, sleeper mattress upgrade and cab fridge" },
+    ];
+  }
+
   const isFlagship = !!variant.isFlagship;
   const options = [
     {
@@ -72,7 +116,19 @@ const OPTIONAL_EQUIPMENT_CATALOGUE = [
   { id: "heated-seats", name: "Heated Front Seats", priceDelta: 15000, match: /heated/i },
 ];
 
+const COMMERCIAL_EQUIPMENT = [
+  { id: "telematics", name: "Fleet telematics (3-year subscription)", priceDelta: 55000 },
+  { id: "retarder", name: "Hydraulic retarder", priceDelta: 210000, match: /retarder/i },
+  { id: "rear-camera", name: "Reversing camera system", priceDelta: 25000, match: /camera/i },
+  { id: "aeb", name: "Advanced emergency braking", priceDelta: 120000, match: /emergency brak|aebs/i },
+];
+
 export function getOptionalEquipment(model, variant) {
+  if (isCommercialModel(model)) {
+    const included = [...(variant.keyFeatures || []), ...(variant.exteriorHighlights || []), ...(variant.interiorHighlights || [])].join(" | ");
+    return COMMERCIAL_EQUIPMENT.filter((item) => !item.match || !item.match.test(included));
+  }
+
   const alreadyIncluded = [
     ...(variant.keyFeatures || []),
     ...(variant.exteriorHighlights || []),

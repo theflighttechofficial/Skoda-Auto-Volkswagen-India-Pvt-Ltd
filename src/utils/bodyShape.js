@@ -3,6 +3,10 @@
 // blob as a Kodiaq or a Superb — each body category gets its own proportions.
 export function getBodyShape(bodyType = "") {
   const t = bodyType.toLowerCase();
+  if (t.includes("city bus")) return "citybus";
+  if (t.includes("coach")) return "coach";
+  if (t.includes("heavy truck")) return "rigid";
+  if (t.includes("tractor")) return "tractor";
   // Exact catalog bodyType values first.
   if (t.includes("hatchback")) return "hatchback";
   if (t.includes("estate")) return "estate";

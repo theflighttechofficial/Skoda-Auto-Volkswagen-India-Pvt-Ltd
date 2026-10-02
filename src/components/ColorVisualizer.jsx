@@ -18,6 +18,7 @@ import { BentleyLogo } from "./BentleyLogo";
 import { SeatLogo } from "./SeatLogo";
 import { ScaniaLogo } from "./ScaniaLogo";
 import { ManLogo } from "./ManLogo";
+import { CommercialVehicle, commercialKind } from "./CommercialVehicle";
 export const ColorVisualizer = ({ brand = "skoda" }) => {
   const isVW = brand === "volkswagen";
   const isAudi = brand === "audi";
@@ -54,6 +55,8 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
     currentModel.colors.find((c) => c.id === selectedColorId) ||
     currentModel.colors[0];
   const isSedan = currentModel.bodyType?.includes("Sedan") ?? false;
+  const isCommercial = Boolean(commercialKind(currentModel));
+  const lightAccent = isMan ? "#0ea5e9" : isScania ? "#e11d48" : "#34d399";
   return (
     <div className="space-y-8">
       {/* Title & Model Selector */}
@@ -217,7 +220,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
 
               <radialGradient id="wheelRimGradient">
                 <stop offset="65%" stopColor="#27272a" />
-                <stop offset="85%" stopColor="#71717a" />
+                <stop offset="85%" stopColor="var(--color-zinc-500)" />
                 <stop offset="100%" stopColor="#09090b" />
               </radialGradient>
 
@@ -253,8 +256,14 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
               filter="blur(12px)"
             />
 
-            {/* Car Body Silhouette Path */}
-            {isSedan ? (
+            {/* Vehicle body: trucks and buses get their own drawing */}
+            {isCommercial ? (
+              <CommercialVehicle
+                kind={commercialKind(currentModel)}
+                flagship={/S 730|TGX/.test(currentModel.name)}
+                accent={lightAccent}
+              />
+            ) : isSedan ? (
               // Fastback Sedan Silhouette (Slavia, Octavia, Virtus)
               <g id="car-sedan-body">
                 {/* Main Lower Body */}
@@ -273,7 +282,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                      C 280 220, 225 220, 225 250 
                      Z"
                   fill="url(#bodyPaintGradient)"
-                  stroke="#3f3f46"
+                  stroke="var(--color-zinc-700)"
                   strokeWidth="2"
                 />
 
@@ -285,7 +294,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                      L 620 205 
                      Z"
                   fill="url(#roofTone)"
-                  stroke="#27272a"
+                  stroke="var(--color-zinc-800)"
                   strokeWidth="2"
                 />
 
@@ -346,7 +355,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                      C 285 215, 220 215, 220 255 
                      Z"
                   fill="url(#bodyPaintGradient)"
-                  stroke="#3f3f46"
+                  stroke="var(--color-zinc-700)"
                   strokeWidth="2"
                 />
 
@@ -358,7 +367,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                      L 655 195 
                      Z"
                   fill="url(#roofTone)"
-                  stroke="#27272a"
+                  stroke="var(--color-zinc-800)"
                   strokeWidth="2"
                 />
 
@@ -368,7 +377,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                   y1="115"
                   x2="600"
                   y2="115"
-                  stroke="#71717a"
+                  stroke="var(--color-zinc-500)"
                   strokeWidth="4"
                   strokeLinecap="round"
                 />
@@ -402,12 +411,12 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                 {/* Lower Rugged Cladding on wheel arches */}
                 <path
                   d="M 125 255 C 130 248, 140 248, 150 255"
-                  stroke="#27272a"
+                  stroke="var(--color-zinc-800)"
                   strokeWidth="4"
                 />
                 <path
                   d="M 670 255 C 680 248, 690 248, 700 255"
-                  stroke="#27272a"
+                  stroke="var(--color-zinc-800)"
                   strokeWidth="4"
                 />
 
@@ -425,6 +434,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
               </g>
             )}
 
+            {!isCommercial && (<>
             {/* Front Wheel Assembly */}
             <g id="front-wheel">
               <circle
@@ -432,7 +442,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                 cy="250"
                 r="42"
                 fill="#09090b"
-                stroke="#27272a"
+                stroke="var(--color-zinc-800)"
                 strokeWidth="4"
               />
               <circle
@@ -440,7 +450,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                 cy="250"
                 r="30"
                 fill="url(#wheelRimGradient)"
-                stroke="#52525b"
+                stroke="var(--color-zinc-600)"
                 strokeWidth="2"
               />
               <circle cx="252" cy="250" r="10" fill="#18181b" />
@@ -460,7 +470,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                 cy="250"
                 r="42"
                 fill="#09090b"
-                stroke="#27272a"
+                stroke="var(--color-zinc-800)"
                 strokeWidth="4"
               />
               <circle
@@ -468,7 +478,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                 cy="250"
                 r="30"
                 fill="url(#wheelRimGradient)"
-                stroke="#52525b"
+                stroke="var(--color-zinc-600)"
                 strokeWidth="2"
               />
               <circle cx="587" cy="250" r="10" fill="#18181b" />
@@ -480,6 +490,7 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
                 fill={isMan ? "#0284c7" : isScania ? "#e11d48" : isSeat ? "#16a34a" : isBentley ? "#16a34a" : isLamborghini ? "#f59e0b" : isPorsche ? "#f59e0b" : isAudi ? "#ef4444" : isVW ? "#3b82f6" : "#10b981"}
               />
             </g>
+            </>)}
           </svg>
         </div>
 

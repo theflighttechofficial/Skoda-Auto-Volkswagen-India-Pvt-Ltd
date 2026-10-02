@@ -673,7 +673,7 @@ export const PerformanceGraphs = ({
                           y1={y}
                           x2={padding.left + graphWidth}
                           y2={y}
-                          stroke="#27272a"
+                          stroke="var(--color-zinc-800)"
                           strokeWidth="1"
                           strokeDasharray="4 4"
                         />
@@ -713,14 +713,14 @@ export const PerformanceGraphs = ({
                           y1={padding.top}
                           x2={x}
                           y2={padding.top + graphHeight}
-                          stroke="#27272a"
+                          stroke="var(--color-zinc-800)"
                           strokeWidth="1"
                           strokeDasharray="2 2"
                         />
                         <text
                           x={x}
                           y={padding.top + graphHeight + 18}
-                          fill="#a1a1aa"
+                          fill="var(--color-zinc-400)"
                           fontSize="10"
                           textAnchor="middle"
                           fontFamily="monospace"
@@ -735,7 +735,7 @@ export const PerformanceGraphs = ({
                   <text
                     x={padding.left + graphWidth / 2}
                     y={padding.top + graphHeight + 35}
-                    fill="#71717a"
+                    fill="var(--color-zinc-500)"
                     fontSize="11"
                     textAnchor="middle"
                     fontWeight="bold"

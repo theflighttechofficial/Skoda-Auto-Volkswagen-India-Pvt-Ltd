@@ -530,7 +530,13 @@ export const EnginePerformance = ({ brand = "skoda", onViewDynoGraphs }) => {
                 <span>
                   Estimated on mixed real-world driving cycles (~
                   {currentAvgMileage} km/l). On open highways,{" "}
-                  {isBentley
+                  {isMan
+                    ? "MAN D26 and D38 common-rail diesel engines"
+                    : isScania
+                    ? "Scania Super inline-6 and V8 diesel engines"
+                    : isSeat
+                    ? "SEAT TSI and TDI engines"
+                    : isBentley
                     ? "Bentley twin-turbo W12 and V8 engines"
                     : isLamborghini
                     ? "Lamborghini naturally-aspirated and hybrid engines"

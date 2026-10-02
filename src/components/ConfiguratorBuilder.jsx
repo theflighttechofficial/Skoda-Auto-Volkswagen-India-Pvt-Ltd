@@ -39,6 +39,7 @@ import { getBodyShape } from "../utils/bodyShape";
 import {
   getWheelOptions,
   getInteriorOptions,
+  isCommercialModel,
   getOptionalEquipment,
   calculateBuildTotal,
   formatLakh,
@@ -430,7 +431,7 @@ export const ConfiguratorBuilder = ({ brand = "skoda", onSwitchBrand, onOpenAdvi
           </ConfigSection>
 
           {/* Wheels */}
-          <ConfigSection title="5. Wheels" icon={CircleDot} accentText={accentText}>
+          <ConfigSection title={isCommercialModel(currentModel) ? "5. Wheels & Tyres" : "5. Wheels"} icon={CircleDot} accentText={accentText}>
             <div className="space-y-2">
               {wheelOptions.map((w) => (
                 <OptionRow
@@ -450,7 +451,7 @@ export const ConfiguratorBuilder = ({ brand = "skoda", onSwitchBrand, onOpenAdvi
           </ConfigSection>
 
           {/* Interior */}
-          <ConfigSection title="6. Interior" icon={Armchair} accentText={accentText}>
+          <ConfigSection title={isCommercialModel(currentModel) ? (/bus|coach/i.test(currentModel.bodyType) ? "6. Passenger Saloon" : "6. Cab & Seating") : "6. Interior"} icon={Armchair} accentText={accentText}>
             <div className="space-y-2">
               {interiorOptions.map((i) => (
                 <OptionRow
@@ -518,7 +519,7 @@ export const ConfiguratorBuilder = ({ brand = "skoda", onSwitchBrand, onOpenAdvi
                   <SpecLine label="Gearbox" value={selectedGearbox} />
                   <SpecLine label="Colour" value={selectedColor?.name} />
                   <SpecLine label="Wheels" value={selectedWheel?.name} />
-                  <SpecLine label="Interior" value={selectedInterior?.name} />
+                  <SpecLine label={isCommercialModel(currentModel) ? "Cab / saloon" : "Interior"} value={selectedInterior?.name} />
                   {selectedOptions.length > 0 && (
                     <div className="pt-1">
                       <span className="text-zinc-500 block mb-1">Optional Equipment</span>

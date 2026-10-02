@@ -36,7 +36,7 @@ export const TAB_META = {
   decades: { title: "Through the decades", desc: "Volkswagen Group cars decade by decade." },
   platformdetective: { title: "Platform detective", desc: "Find which Volkswagen Group cars share a platform." },
   visualizer: { title: "Colour explorer", desc: "Preview {brand} paint colours." },
-  configurator: { title: "Build your car", desc: "Configure a {brand}: engine, paint, wheels and interior." },
+  configurator: { title: "Configurator", desc: "Configure a {brand}: model, powertrain, paint, wheels and trim, with live pricing." },
   calculator: { title: "Price and EMI", desc: "On-road price and EMI calculator for {brand} models in India." },
   advisor: { title: "AI advisor", desc: "Ask questions about {brand} models, engines and ownership in India." },
   faq: { title: "FAQ", desc: "Answers to common questions about owning a {brand} in India." },

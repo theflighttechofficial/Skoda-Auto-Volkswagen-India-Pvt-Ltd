@@ -674,7 +674,7 @@ export const Header = ({
     { id: "decades", label: "Through the Decades", icon: DecadesIcon },
     { id: "platformdetective", label: "Platform Detective", icon: Search },
     { id: "visualizer", label: "Color Explorer", icon: Palette },
-    { id: "configurator", label: "Build Your Car", icon: Sliders },
+    { id: "configurator", label: activeBrand === "scania" || activeBrand === "man" ? "Configure Your Fleet" : "Build Your Car", icon: Sliders },
     { id: "calculator", label: "Price & EMI", icon: Calculator },
     { id: "advisor", label: meta.advisorLabel, icon: Sparkles },
     { id: "faq", label: "FAQ", icon: HelpCircle },
@@ -855,6 +855,7 @@ export const Header = ({
             </motion.div>
           </div>
 
+          <div className="flex items-center gap-2 shrink-0">
           <ThemeToggle className="w-9 h-9" />
 
           {/* AI Advisor Quick Button for mobile/tablet */}
@@ -867,6 +868,7 @@ export const Header = ({
               <Sparkles className="w-3.5 h-3.5" />
               <span>AI Advisor</span>
             </motion.button>
+          </div>
           </div>
         </div>
 

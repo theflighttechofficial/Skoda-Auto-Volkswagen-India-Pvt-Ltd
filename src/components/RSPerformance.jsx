@@ -224,6 +224,16 @@ export const RSPerformance = ({
   const isSeat = brand === "seat";
   const isScania = brand === "scania";
   const isMan = brand === "man";
+  const brandOrg = {
+    volkswagen: "Volkswagen India",
+    audi: "Audi India",
+    porsche: "Porsche India",
+    lamborghini: "Lamborghini India",
+    bentley: "Bentley India",
+    seat: "SEAT (not sold in India)",
+    scania: "Scania India",
+    man: "MAN Trucks India",
+  }[brand] || "Škoda Auto Volkswagen India";
   const performanceModels = isMan
     ? MAN_GT_MODELS
     : isScania
@@ -1258,7 +1268,7 @@ export const RSPerformance = ({
                     : "vRS PERFORMANCE BENCHMARKS"}
               </span>
               <span className="text-xs text-zinc-400 uppercase tracking-wider font-semibold">
-                {isAudi ? "Audi India (Volkswagen Group)" : "Škoda Auto Volkswagen India Pvt. Ltd."}
+                {brandOrg} (Volkswagen Group)
               </span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-white italic tracking-tight">
@@ -1358,7 +1368,7 @@ export const RSPerformance = ({
                 <span
                   className={`text-[10px] px-2 py-0.5 rounded font-bold border ${isAudi ? "bg-red-950 text-red-300 border-red-800" : isVW ? "bg-blue-950 text-blue-300 border-blue-800" : "bg-emerald-950 text-emerald-300 border-emerald-800"}`}
                 >
-                  {isAudi ? "Audi India" : "Škoda Auto Volkswagen India"}
+                  {brandOrg}
                 </span>
               </div>
               <h4 className="text-2xl font-black text-white italic">

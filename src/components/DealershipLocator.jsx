@@ -498,7 +498,13 @@ export const DealershipLocator = ({
           )}
         </div>
         <span className="text-[11px] text-zinc-500 hidden sm:inline">
-          {isBentley
+          {isMan
+            ? "MAN Trucks India dealer workshops are equipped for heavy commercial vehicle service"
+            : isScania
+            ? "Scania India dealer workshops are equipped for heavy commercial vehicle service"
+            : isSeat
+            ? "SEAT has no dealer or service network in India"
+            : isBentley
             ? "Bentley India certified facilities adhere to strict European diagnostic standards"
             : isLamborghini
             ? "Lamborghini India certified facilities adhere to strict European diagnostic standards"

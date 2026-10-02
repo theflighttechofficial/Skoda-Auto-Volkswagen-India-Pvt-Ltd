@@ -191,7 +191,7 @@ export const GroupDNA = () => {
           </div>
 
           {/* Brand row */}
-          <div className="flex justify-center gap-6 lg:gap-16">
+          <div className="flex flex-wrap justify-center gap-3 lg:gap-5">
             {BRANDS.map((b) => (
               <button
                 key={b}
@@ -292,7 +292,7 @@ export const GroupDNA = () => {
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-opacity"
                 style={{
                   backgroundColor: dimmed ? "transparent" : `${BRAND_HEX[m.brand]}1a`,
-                  color: dimmed ? "#52525b" : "#e4e4e7",
+                  color: dimmed ? "var(--color-zinc-600)" : "var(--color-zinc-200)",
                   opacity: dimmed ? 0.4 : 1,
                 }}
               >

@@ -2,7 +2,18 @@ import { useState, useEffect, lazy, Suspense } from "react";
 import { parsePath, pathFor, applyHead } from "./utils/routes";
 import { NotFoundPage, PrivacyPage, TermsPage } from "./components/StaticPages";
 
-const lazyNamed = (loader, name) => lazy(() => loader().then((m) => ({ default: m[name] })));
+// Suspense sits inside each lazy component so the animated wrapper around it
+// never suspends; a suspended motion.div stays stuck at its initial opacity.
+const lazyNamed = (loader, name) => {
+  const Lazy = lazy(() => loader().then((m) => ({ default: m[name] })));
+  const Loaded = (props) => (
+    <Suspense fallback={<TabSkeleton />}>
+      <Lazy {...props} />
+    </Suspense>
+  );
+  Loaded.displayName = name;
+  return Loaded;
+};
 import { Header } from "./components/Header";
 const HeroOverview = lazyNamed(() => import("./components/HeroOverview"), "HeroOverview");
 const EnginePerformance = lazyNamed(() => import("./components/EnginePerformance"), "EnginePerformance");
@@ -444,7 +455,6 @@ export default function App() {
 
       {/* Main Content Area with Fluid Animated Transitions */}
       <main id="main" className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
-        <Suspense fallback={<TabSkeleton />}>
         <AnimatePresence mode="wait">
           {activeTab === "overview" && (
             <motion.div
@@ -849,7 +859,6 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
-        </Suspense>
       </main>
 
       {/* Footer Section */}

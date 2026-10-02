@@ -343,7 +343,13 @@ export const AIAdvisor = ({ brand = "skoda", initialPrompt }) => {
             <Bot
               className={`w-6 h-6 ${isMan ? "text-sky-400" : isScania ? "text-rose-400" : isSeat ? "text-orange-400" : isBentley ? "text-green-400" : isLamborghini ? "text-yellow-400" : isPorsche ? "text-amber-400" : isAudi ? "text-red-400" : isVW ? "text-blue-400" : "text-emerald-400"}`}
             />
-            {isBentley
+            {isMan
+              ? "MAN Trucks India AI Advisor"
+              : isScania
+              ? "Scania India AI Advisor"
+              : isSeat
+              ? "SEAT AI Advisor (Not Sold in India)"
+              : isBentley
               ? "Bentley India AI Automotive Advisor"
               : isLamborghini
               ? "Lamborghini India AI Automotive Advisor"
@@ -478,7 +484,13 @@ export const AIAdvisor = ({ brand = "skoda", initialPrompt }) => {
               <RefreshCw className="w-4 h-4 animate-spin" />
             </div>
             <span>
-              {isBentley
+              {isMan
+                ? "Consulting MAN truck and bus specifications & pricing..."
+                : isScania
+                ? "Consulting Scania truck and bus specifications & pricing..."
+                : isSeat
+                ? "Consulting SEAT global reference specifications..."
+                : isBentley
                 ? "Consulting Bentley hand-crafted technical specifications & pricing matrix..."
                 : isLamborghini
                 ? "Consulting Lamborghini naturally-aspirated & hybrid technical specifications & pricing matrix..."
