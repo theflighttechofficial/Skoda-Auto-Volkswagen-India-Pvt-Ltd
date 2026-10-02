@@ -312,7 +312,7 @@ export const PerformanceGraphs = ({
                       ? "Volkswagen Powertrain Lab"
                       : "\u0160koda Powertrain Lab"}
               </span>
-              <span className="text-zinc-600">•</span>
+              <span className="text-zinc-500">•</span>
               <span className="text-xs text-zinc-400">
                 {isMan
                   ? "MAN Truck & Bus (TRATON / Volkswagen Group)"
@@ -566,7 +566,7 @@ export const PerformanceGraphs = ({
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                     Engine Dynamometer Telemetry
                   </span>
-                  <span className="text-zinc-600">•</span>
+                  <span className="text-zinc-500">•</span>
                   <span className="text-xs text-zinc-400">
                     Hover across curve to scrub RPM
                   </span>

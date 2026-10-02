@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Building2 } from "lucide-react";
-import { GroupPersonalities } from "./GroupPersonalities";
-import { IntroFilm, MARQUES, carSVG } from "./IntroFilm";
+import { useLayoutEffect, useRef, useState } from "react";
+import { BRAND_CARDS } from "./GroupPersonalities";
+import { REPO_ISSUES } from "./StaticPages";
+import { ThemeToggle } from "./ThemeToggle";
+import { IntroFilm, MARQUES, carSVG, fitText, fitLines } from "./IntroFilm";
 import "./vwIntro.css";
 
 const NAV_LINKS = [
@@ -34,21 +35,41 @@ const MODULES = [
   { title: "Made in India", sub: "Chakan, Shendra and India 2.0", tab: "madeinindia" },
 ];
 
-const prefersReducedMotion = () => {
-  try {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  } catch {
-    return false;
-  }
-};
+const MODULE_GROUPS = [
+  { name: "Choose", items: ["Line-up and spec matrix", "Trim and variant explorer", "360° colour visualiser", "Configurator", "AI vehicle advisor"] },
+  { name: "Drive", items: ["Powertrain analytics", "Torque and RPM graphs", "Engine sound gallery", "RS, vRS and GT wing", "Race mode"] },
+  { name: "Own", items: ["Cost of ownership", "Fuel economy simulator", "Safety lab", "Dealer locator"] },
+  { name: "Learn", items: ["Made in India", "Heritage timelines", "Platform detective", "Guess the car"] },
+];
 
 export const LaunchScreen = ({ onEnter }) => {
-  const [showIntro, setShowIntro] = useState(() => !prefersReducedMotion());
+  const [showIntro, setShowIntro] = useState(true);
   const [pickIdx, setPickIdx] = useState(0);
   const [carKey, setCarKey] = useState(0);
   const m = MARQUES[pickIdx];
 
+  const brandwordRef = useRef(null);
+  const showNameRef = useRef(null);
+  const headlineRef = useRef(null);
+  useLayoutEffect(() => {
+    if (showIntro) return;
+    const refit = () => {
+      fitLines(headlineRef.current);
+      fitText(brandwordRef.current);
+      fitText(showNameRef.current);
+    };
+    refit();
+    window.addEventListener("resize", refit);
+    document.fonts?.ready.then(refit);
+    return () => window.removeEventListener("resize", refit);
+  }, [pickIdx, showIntro]);
+
   const enter = (tab) => onEnter(m.id, tab);
+  const go = (e, brand, tab) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    onEnter(brand, tab);
+  };
 
   const pick = (k) => {
     setPickIdx(k);
@@ -70,9 +91,11 @@ export const LaunchScreen = ({ onEnter }) => {
             <div className="mark">ŠKODA VOLKSWAGEN GROUP <span>INDIA</span></div>
             <nav aria-label="Main">
               {NAV_LINKS.map((l) => (
-                <button key={l.label} onClick={() => enter(l.tab)}>{l.label}</button>
+                <a key={l.label} href={`/${m.id}/${l.tab}`} onClick={(e) => go(e, m.id, l.tab)}>{l.label}</a>
               ))}
             </nav>
+            <div className="nav-actions">
+            <ThemeToggle />
             <button className="btn-ghost" onClick={replayIntro}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M3 12a9 9 0 1 0 3-6.7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -80,12 +103,15 @@ export const LaunchScreen = ({ onEnter }) => {
               </svg>
               Replay intro
             </button>
+            </div>
           </header>
 
           <section className="hero">
             <div>
-              <h1>
-                Nine marques.<br />One garage.<span className="brandword">{m.n}</span>
+              <h1 ref={headlineRef}>
+                <span className="h1-line">Nine marques.</span>
+                <span className="h1-line">One garage.</span>
+                <span ref={brandwordRef} className="brandword">{m.n}</span>
               </h1>
               <p className="lede">
                 Explore the Volkswagen Group line-up in India and beyond. Compare variants, build your car, hear the
@@ -100,7 +126,7 @@ export const LaunchScreen = ({ onEnter }) => {
 
             <div className="show" aria-live="polite">
               <div className="show-top">
-                <span className="show-name">{m.n}</span>
+                <span ref={showNameRef} className="show-name">{m.n}</span>
                 <span className="show-kind">{m.k} · {m.m.length} models</span>
               </div>
               <div key={carKey} dangerouslySetInnerHTML={{ __html: carSVG() }} />
@@ -118,7 +144,7 @@ export const LaunchScreen = ({ onEnter }) => {
                   </button>
                 ))}
               </div>
-              <button className="show-enter" onClick={() => enter("overview")}>Enter {m.n} →</button>
+              <button className="show-enter" onClick={() => enter("overview")}>Open the {m.n} showcase</button>
             </div>
           </section>
 
@@ -126,49 +152,76 @@ export const LaunchScreen = ({ onEnter }) => {
             <div className="stat"><b>9</b><span>marques, one app</span></div>
             <div className="stat"><b>59</b><span>models catalogued</span></div>
             <div className="stat"><b>18</b><span>interactive modules</span></div>
-            <div className="stat"><b>5★</b><span>NCAP safety deep-dives</span></div>
+            <div className="stat"><b>2</b><span>car plants in Maharashtra</span></div>
           </section>
 
           <section className="brands" id="brands">
-            <p className="flex items-center justify-center gap-1.5 text-[11px] font-semibold tracking-widest uppercase text-zinc-500 mb-4">
-              <Building2 className="w-3.5 h-3.5" />
-              Škoda Auto Volkswagen India Private Limited
-            </p>
-            <h2
-              className="text-center text-3xl sm:text-4xl md:text-5xl font-bold text-white normal-case"
-              style={{ fontFamily: "'Dancing Script', cursive" }}
-            >
-              Groupe{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-blue-400 bg-clip-text text-transparent">
-                die Volkswagen
-              </span>
-            </h2>
-            <p className="text-center text-xs sm:text-sm text-zinc-500 mt-2 mb-10 italic tracking-wide">
-              Neun Marken. Eine Philosophie. — Nine Brands, One Philosophy.
-            </p>
-            <GroupPersonalities
-              onSelectBrand={(id) => onEnter(id, "overview")}
-              badgeLabel="One Group, Many Personalities"
-              heading="Different Personalities. Shared DNA."
-              description="Škoda, Volkswagen, Audi, Porsche, Lamborghini, Bentley, SEAT, Scania, and MAN — nine distinct personalities built on shared Volkswagen Group engineering (SEAT is not officially sold in India). Click a brand to enter its world."
-            />
+            <div className="brands-intro">
+              <p className="eyebrow">The Volkswagen Group in India</p>
+              <h2>Choose a marque</h2>
+              <p>
+                Nine brands built on shared Volkswagen Group engineering. Each one opens its own version of the
+                showcase: its models, its prices, its dealers. SEAT is not officially sold in India and is shown for
+                comparison only.
+              </p>
+            </div>
+            <ul className="brand-list">
+              {BRAND_CARDS.map((b) => {
+                const mq = MARQUES.find((x) => x.id === b.id);
+                return (
+                  <li key={b.id}>
+                    <a href={`/${b.id}`} onClick={(e) => go(e, b.id, "overview")} style={{ "--c": mq?.c }}>
+                      <span className="bl-logo"><b.Logo variant="emblem" size="sm" /></span>
+                      <span className="bl-name">{b.name}</span>
+                      <span className="bl-tag">{b.tagline}</span>
+                      <span className="bl-desc">{b.description}</span>
+                      <span className="bl-count">{mq ? `${mq.m.length} models` : ""}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
 
           <section className="modules">
-            <h2>Everything inside · opens for <span>{m.n}</span></h2>
-            <div className="mgrid">
-              {MODULES.map((mod) => (
-                <button key={mod.title} onClick={() => enter(mod.tab)}>
-                  {mod.title}<small>{mod.sub}</small>
-                </button>
+            <h2>What you can do inside <span>{m.n}</span></h2>
+            <div className="mgroups">
+              {MODULE_GROUPS.map((g) => (
+                <div key={g.name} className="mgroup">
+                  <h3>{g.name}</h3>
+                  <ul>
+                    {g.items.map((title) => {
+                      const mod = MODULES.find((x) => x.title === title);
+                      return (
+                        <li key={title}>
+                          <a href={`/${m.id}/${mod.tab}`} onClick={(e) => go(e, m.id, mod.tab)}>
+                            {mod.title}<small>{mod.sub}</small>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               ))}
             </div>
           </section>
 
           <footer className="foot">
-            <span>Škoda • Volkswagen Group India Showcase · Chakan (Pune) & Aurangabad, Maharashtra, India</span>
-            <span>Brand names and trademarks belong to their respective owners.</span>
+            <p>
+              Independent enthusiast project. Not affiliated with or endorsed by Škoda Auto Volkswagen India Pvt. Ltd.
+              or any Volkswagen Group brand. Brand names, logos and photographs belong to their owners. Prices are
+              indicative.
+            </p>
+            <p className="foot-links">
+              <a href="/privacy">Privacy</a>
+              <a href="/terms">Terms</a>
+              <a href={REPO_ISSUES} target="_blank" rel="noopener noreferrer">Report an error</a>
+            </p>
           </footer>
+
+          <div className="sticky-cta">
+            <button className="btn btn-primary" onClick={() => enter("overview")}>Open the {m.n} showcase</button>
+          </div>
         </main>
       )}
     </div>

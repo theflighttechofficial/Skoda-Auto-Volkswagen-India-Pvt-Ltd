@@ -1,30 +1,34 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
+import { parsePath, pathFor, applyHead } from "./utils/routes";
+import { NotFoundPage, PrivacyPage, TermsPage } from "./components/StaticPages";
+
+const lazyNamed = (loader, name) => lazy(() => loader().then((m) => ({ default: m[name] })));
 import { Header } from "./components/Header";
-import { HeroOverview } from "./components/HeroOverview";
-import { EnginePerformance } from "./components/EnginePerformance";
-import { VariantExplorer } from "./components/VariantExplorer";
-import { SafetyDeepDive } from "./components/SafetyDeepDive";
-import { ColorVisualizer } from "./components/ColorVisualizer";
-import { ConfiguratorBuilder } from "./components/ConfiguratorBuilder";
-import { RaceMode } from "./components/RaceMode";
-import { UnderTheSkin } from "./components/UnderTheSkin";
-import { GroupDNA } from "./components/GroupDNA";
-import { GuessTheCar } from "./components/GuessTheCar";
-import { EnthusiastGarage } from "./components/EnthusiastGarage";
-import { CostCalculator } from "./components/CostCalculator";
-import { FAQSection } from "./components/FAQSection";
-import { AIAdvisor } from "./components/AIAdvisor";
-import { RSPerformance } from "./components/RSPerformance";
-import { DealershipLocator } from "./components/DealershipLocator";
-import { PerformanceGraphs } from "./components/PerformanceGraphs";
-import { EngineSoundGallery } from "./components/EngineSoundGallery";
-import { ReliabilityExplorer } from "./components/ReliabilityExplorer";
-import { FuelEconomySimulator } from "./components/FuelEconomySimulator";
-import { IndiaGroupMap } from "./components/IndiaGroupMap";
-import { MadeInIndiaStory } from "./components/MadeInIndiaStory";
-import { EngineeringLab } from "./components/EngineeringLab";
-import { CarThroughDecades } from "./components/CarThroughDecades";
-import { PlatformDetective } from "./components/PlatformDetective";
+const HeroOverview = lazyNamed(() => import("./components/HeroOverview"), "HeroOverview");
+const EnginePerformance = lazyNamed(() => import("./components/EnginePerformance"), "EnginePerformance");
+const VariantExplorer = lazyNamed(() => import("./components/VariantExplorer"), "VariantExplorer");
+const SafetyDeepDive = lazyNamed(() => import("./components/SafetyDeepDive"), "SafetyDeepDive");
+const ColorVisualizer = lazyNamed(() => import("./components/ColorVisualizer"), "ColorVisualizer");
+const ConfiguratorBuilder = lazyNamed(() => import("./components/ConfiguratorBuilder"), "ConfiguratorBuilder");
+const RaceMode = lazyNamed(() => import("./components/RaceMode"), "RaceMode");
+const UnderTheSkin = lazyNamed(() => import("./components/UnderTheSkin"), "UnderTheSkin");
+const GroupDNA = lazyNamed(() => import("./components/GroupDNA"), "GroupDNA");
+const GuessTheCar = lazyNamed(() => import("./components/GuessTheCar"), "GuessTheCar");
+const EnthusiastGarage = lazyNamed(() => import("./components/EnthusiastGarage"), "EnthusiastGarage");
+const CostCalculator = lazyNamed(() => import("./components/CostCalculator"), "CostCalculator");
+const FAQSection = lazyNamed(() => import("./components/FAQSection"), "FAQSection");
+const AIAdvisor = lazyNamed(() => import("./components/AIAdvisor"), "AIAdvisor");
+const RSPerformance = lazyNamed(() => import("./components/RSPerformance"), "RSPerformance");
+const DealershipLocator = lazyNamed(() => import("./components/DealershipLocator"), "DealershipLocator");
+const PerformanceGraphs = lazyNamed(() => import("./components/PerformanceGraphs"), "PerformanceGraphs");
+const EngineSoundGallery = lazyNamed(() => import("./components/EngineSoundGallery"), "EngineSoundGallery");
+const ReliabilityExplorer = lazyNamed(() => import("./components/ReliabilityExplorer"), "ReliabilityExplorer");
+const FuelEconomySimulator = lazyNamed(() => import("./components/FuelEconomySimulator"), "FuelEconomySimulator");
+const IndiaGroupMap = lazyNamed(() => import("./components/IndiaGroupMap"), "IndiaGroupMap");
+const MadeInIndiaStory = lazyNamed(() => import("./components/MadeInIndiaStory"), "MadeInIndiaStory");
+const EngineeringLab = lazyNamed(() => import("./components/EngineeringLab"), "EngineeringLab");
+const CarThroughDecades = lazyNamed(() => import("./components/CarThroughDecades"), "CarThroughDecades");
+const PlatformDetective = lazyNamed(() => import("./components/PlatformDetective"), "PlatformDetective");
 import { LaunchScreen } from "./components/LaunchScreen";
 import { BrandLoadingScreen } from "./components/BrandLoadingScreen";
 import {
@@ -34,11 +38,10 @@ import {
   WolfsburgModeOverlay,
 } from "./components/EasterEggOverlays";
 import { useEasterEggs } from "./utils/useEasterEggs";
-import { AboutSkodaHistory } from "./components/AboutSkodaHistory";
-import { VolkswagenGroupProud } from "./components/VolkswagenGroupProud";
+const AboutSkodaHistory = lazyNamed(() => import("./components/AboutSkodaHistory"), "AboutSkodaHistory");
+const VolkswagenGroupProud = lazyNamed(() => import("./components/VolkswagenGroupProud"), "VolkswagenGroupProud");
 import {
   ShieldCheck,
-  HeartHandshake,
   Fuel,
   Flame,
   MapPin,
@@ -223,10 +226,76 @@ const APP_BRAND_META = {
   },
 };
 
+const initialRoute = parsePath(window.location.pathname);
+
+const TabSkeleton = () => (
+  <div role="status" aria-label="Loading section" className="space-y-6 animate-pulse">
+    <div className="h-8 w-64 max-w-full rounded-lg bg-zinc-900" />
+    <div className="h-4 w-96 max-w-full rounded bg-zinc-900" />
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="h-48 rounded-xl bg-zinc-900" />
+      <div className="h-48 rounded-xl bg-zinc-900" />
+      <div className="h-48 rounded-xl bg-zinc-900" />
+    </div>
+  </div>
+);
+
 export default function App() {
-  const [activeBrand, setActiveBrand] = useState("skoda");
-  const [activeTab, setActiveTab] = useState("overview");
-  const [hasEntered, setHasEntered] = useState(false);
+  const [activeBrand, setActiveBrand] = useState(initialRoute.brand || "skoda");
+  const [activeTab, setActiveTab] = useState(initialRoute.tab || "overview");
+  const [hasEntered, setHasEntered] = useState(initialRoute.kind === "app");
+  const [page, setPage] = useState(
+    ["privacy", "terms", "404"].includes(initialRoute.kind) ? initialRoute.kind : null,
+  );
+  const [isOnline, setIsOnline] = useState(() => navigator.onLine !== false);
+  const route = page
+    ? { kind: page }
+    : hasEntered
+      ? { kind: "app", brand: activeBrand, tab: activeTab }
+      : { kind: "launch" };
+  const routePath = page === "404" ? null : pathFor(route);
+
+  useEffect(() => {
+    if (routePath && window.location.pathname !== routePath) {
+      window.history.pushState(null, "", routePath);
+    }
+    applyHead(route);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routePath]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const r = parsePath(window.location.pathname);
+      setIsLoadingBrand(false);
+      if (r.kind === "app") {
+        setPage(null);
+        setActiveBrand(r.brand);
+        setActiveTab(r.tab);
+        setHasEntered(true);
+      } else if (r.kind === "launch") {
+        setPage(null);
+        setHasEntered(false);
+      } else {
+        setPage(r.kind);
+      }
+    };
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
+
+  const goHome = () => {
+    setPage(null);
+    setHasEntered(false);
+    setIsLoadingBrand(false);
+  };
   const [isLoadingBrand, setIsLoadingBrand] = useState(false);
   const [pendingBrand, setPendingBrand] = useState(null);
   const [pendingTab, setPendingTab] = useState("overview");
@@ -313,8 +382,23 @@ export default function App() {
   const defaultModelId = appMeta.defaultModelId;
   const defaultGraphModelId = appMeta.defaultGraphModelId;
 
+  const offlineBanner = !isOnline && (
+    <div
+      role="status"
+      className="fixed bottom-0 inset-x-0 z-[500] bg-amber-400 text-zinc-950 text-sm font-semibold text-center px-4 py-2.5"
+    >
+      You are offline. Pages you have opened still work; the AI advisor uses its built-in answers.
+    </div>
+  );
+
+  if (page === "404") return <NotFoundPage onHome={goHome} />;
+  if (page === "privacy") return <PrivacyPage onHome={goHome} />;
+  if (page === "terms") return <TermsPage onHome={goHome} />;
+
   if (!hasEntered) {
     return (
+      <>
+      {offlineBanner}
       <AnimatePresence mode="wait">
         {isLoadingBrand ? (
           <motion.div
@@ -336,6 +420,7 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+      </>
     );
   }
 
@@ -358,7 +443,8 @@ export default function App() {
       />
 
       {/* Main Content Area with Fluid Animated Transitions */}
-      <main className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
+      <main id="main" className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-12">
+        <Suspense fallback={<TabSkeleton />}>
         <AnimatePresence mode="wait">
           {activeTab === "overview" && (
             <motion.div
@@ -763,6 +849,7 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+        </Suspense>
       </main>
 
       {/* Footer Section */}
@@ -782,43 +869,44 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-6 text-zinc-300 text-xs">
-              <span
+              <button
+                type="button"
                 onClick={() => handleTabChange("rs")}
                 className="flex items-center gap-1.5 cursor-pointer text-red-400 hover:text-red-300 font-bold transition-colors"
               >
                 <Flame className="w-4 h-4 text-red-500" /> {appMeta.rsLabel}
-              </span>
-              <span
+              </button>
+              <button
+                type="button"
                 onClick={() => handleTabChange("graphs")}
                 className={`flex items-center gap-1.5 cursor-pointer ${appMeta.accentTextHover} font-bold transition-colors`}
               >
                 <Activity className="w-4 h-4" /> Performance Graphs
-              </span>
-              <span
+              </button>
+              <button
+                type="button"
                 onClick={() => handleTabChange("dealerships")}
                 className={`flex items-center gap-1.5 cursor-pointer font-bold transition-colors ${appMeta.accentTextHover}`}
               >
                 <MapPin className={`w-4 h-4 ${appMeta.accentText}`} /> {appMeta.dealershipLabel}
-              </span>
-              <span
+              </button>
+              <button
+                type="button"
                 onClick={() => handleTabChange("about")}
                 className={`flex items-center gap-1.5 cursor-pointer ${appMeta.accentTextHover} font-bold transition-colors`}
               >
                 <HistoryIcon className="w-4 h-4" /> {appMeta.aboutLabel}
-              </span>
-              <span
+              </button>
+              <button
+                type="button"
                 onClick={() => handleTabChange("vwgroup")}
                 className="flex items-center gap-1.5 cursor-pointer text-sky-400 hover:text-sky-300 font-bold transition-colors"
               >
                 <Globe2 className="w-4 h-4 text-sky-400" /> Proud to be VW Group
-              </span>
+              </button>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className={`w-4 h-4 ${appMeta.accentText}`} />
                 {appMeta.warrantyLabel}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <HeartHandshake className={`w-4 h-4 ${appMeta.accentText}`} />
-                {appMeta.roadsideLabel}
               </span>
               <span className="flex items-center gap-1.5">
                 <Fuel className="w-4 h-4 text-amber-400" />
@@ -831,7 +919,7 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 text-[11px] text-zinc-400">
             <div>
               <p className="font-bold text-white mb-1">
-                Corporate & Manufacturing Headquarters
+                Plant 1: Chakan (public address)
               </p>
               <p>
                 Plot No. E-1, MIDC Industrial Area, Phase III, Village Nigoje,
@@ -840,7 +928,7 @@ export default function App() {
             </div>
             <div>
               <p className="font-bold text-white mb-1">
-                Assembly Facility 2 & Executive Line
+                Plant 2: Shendra (public address)
               </p>
               <p>
                 Plot No. A-1/1, Shendra Industrial Area, MIDC, Chhatrapati
@@ -849,23 +937,21 @@ export default function App() {
             </div>
             <div>
               <p className="font-bold text-white mb-1">
-                Group Synergy & Safety Leadership
+                Brands covered
               </p>
-              <p
-                className="cursor-pointer hover:text-sky-300 transition-colors"
-                onClick={() => handleTabChange("vwgroup")}
-              >
-                Škoda • Volkswagen • Audi • Porsche • Lamborghini • Bentley • SEAT • Scania • MAN. Pioneering
-                100% 5-Star Bharat NCAP and Global NCAP certified crash
-                structures.
+              <p>
+                Škoda • Volkswagen • Audi • Porsche • Lamborghini • Bentley • SEAT • Scania • MAN.
+                Check each model's Global NCAP or Bharat NCAP rating on its safety page.
               </p>
             </div>
           </div>
 
           <div className="border-t border-zinc-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500">
-            <p>
-              © {/* @__PURE__ */ new Date().getFullYear()} Škoda Auto Volkswagen
-              India Pvt. Ltd. (CIN: U70102PN2007FTC133117). All rights reserved.
+            <p className="max-w-xl">
+              Independent enthusiast project. Not affiliated with or endorsed by Škoda Auto Volkswagen India Pvt. Ltd.
+              or any Volkswagen Group brand. Trademarks and photographs belong to their owners. Prices are indicative.{" "}
+              <a href="/privacy" className="underline hover:text-zinc-300">Privacy</a> ·{" "}
+              <a href="/terms" className="underline hover:text-zinc-300">Terms</a>
             </p>
             <div className="flex items-center gap-4">
               <p className="tracking-wide hidden md:block">{appMeta.lineupLabel}</p>
@@ -902,6 +988,8 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {offlineBanner}
 
       {/* Floating Back to Top Button */}
       <AnimatePresence>

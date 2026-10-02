@@ -339,7 +339,7 @@ function ResultPanel({ win, puzzle, mode, onPlayAgain }) {
       )}
       <div className="flex items-center justify-center gap-3">
         {puzzle.image && (
-          <img src={puzzle.image} alt={puzzle.name} className="w-28 h-20 object-cover rounded-xl border border-zinc-700" />
+          <img loading="lazy" decoding="async" src={puzzle.image} alt={puzzle.name} className="w-28 h-20 object-cover rounded-xl border border-zinc-700" />
         )}
         <div className="text-left">
           <p className="text-xs text-zinc-500">The answer was</p>

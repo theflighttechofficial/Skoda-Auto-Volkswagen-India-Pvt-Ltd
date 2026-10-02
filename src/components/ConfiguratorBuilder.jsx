@@ -600,7 +600,7 @@ export const ConfiguratorBuilder = ({ brand = "skoda", onSwitchBrand, onOpenAdvi
                         <p className="text-[11px] text-zinc-500">{b.variantName}</p>
                       </div>
                     </div>
-                    <button onClick={() => handleDeleteBuild(b.id)} className="text-zinc-600 hover:text-red-400 cursor-pointer shrink-0">
+                    <button onClick={() => handleDeleteBuild(b.id)} className="text-zinc-500 hover:text-red-400 cursor-pointer shrink-0">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -687,7 +687,7 @@ function OptionRow({ selected, onClick, name, description, priceDelta, accentBor
     >
       <div className="flex items-center gap-2.5 min-w-0">
         <span
-          className={`w-4 h-4 rounded${single ? "-full" : "-md"} border shrink-0 flex items-center justify-center ${selected ? "bg-white border-white" : "border-zinc-600"}`}
+          className={`w-4 h-4 rounded${single ? "-full" : "-md"} border shrink-0 flex items-center justify-center ${selected ? "bg-[#fff] border-white" : "border-zinc-600"}`}
         >
           {selected && <Check className="w-3 h-3 text-zinc-900" />}
         </span>

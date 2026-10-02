@@ -247,7 +247,7 @@ export const FuelEconomySimulator = ({ brand = "skoda", initialModelId, onOpenCa
               <span className="text-xs text-zinc-400 font-medium">Your Estimated Mileage</span>
               <div className={`text-5xl font-black mt-1 ${accentText}`}>{result.estimatedKmpl}</div>
               <span className="text-xs text-zinc-500">km/l</span>
-              <div className="text-[10px] text-zinc-600 mt-2">
+              <div className="text-[10px] text-zinc-500 mt-2">
                 vs. {activeEngine.claimedMileage} claimed (ARAI/test-cycle figure)
               </div>
             </div>

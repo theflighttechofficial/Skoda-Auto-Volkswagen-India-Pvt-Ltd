@@ -17,7 +17,7 @@ export const VolkswagenLogo = ({
     <img
       src={vwEmblem}
       alt="Volkswagen"
-      className={`${emblemSize} flex-shrink-0 object-contain rounded-full bg-white/95 p-0.5 drop-shadow-[0_2px_10px_rgba(37,99,235,0.4)]`}
+      className={`${emblemSize} flex-shrink-0 object-contain rounded-full bg-[#fff]/95 p-0.5 drop-shadow-[0_2px_10px_rgba(37,99,235,0.4)]`}
       draggable={false}
     />
   );

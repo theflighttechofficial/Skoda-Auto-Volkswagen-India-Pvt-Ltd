@@ -340,7 +340,7 @@ export const EngineSoundGallery = () => {
           has a distinct acoustic signature. Press play to hear a synthesized approximation of
           each engine's character across cold start, idle, rev, launch, and downshift.
         </p>
-        <p className="text-[11px] text-zinc-600 mt-2 italic">
+        <p className="text-[11px] text-zinc-500 mt-2 italic">
           All sound here is generated live in your browser via the Web Audio API — no copyrighted
           recordings are used.
         </p>

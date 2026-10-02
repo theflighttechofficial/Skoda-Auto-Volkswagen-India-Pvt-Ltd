@@ -183,7 +183,7 @@ export const RaceMode = ({ brand = "skoda" }) => {
                     </div>
                     <div className="relative h-10 rounded-lg bg-zinc-900 border border-zinc-800 overflow-hidden">
                       {/* Finish line */}
-                      <div className="absolute right-2 top-0 bottom-0 w-0.5 bg-white/40" />
+                      <div className="absolute right-2 top-0 bottom-0 w-0.5 bg-[#fff]/40" />
                       <motion.div
                         className="absolute top-1/2 -translate-y-1/2 w-12 h-7"
                         initial={{ left: 0 }}
@@ -306,7 +306,7 @@ function RosterSelect({ roster, selectedIds, toggleRacer, accentBg, accentText, 
                   <h4 className="text-sm font-bold text-white leading-tight">{r.name}</h4>
                 </div>
                 <span
-                  className={`w-5 h-5 rounded-md border shrink-0 flex items-center justify-center ${isSelected ? "bg-white border-white" : "border-zinc-600"}`}
+                  className={`w-5 h-5 rounded-md border shrink-0 flex items-center justify-center ${isSelected ? "bg-[#fff] border-white" : "border-zinc-600"}`}
                 >
                   {isSelected && <Check className="w-3.5 h-3.5 text-zinc-900" />}
                 </span>

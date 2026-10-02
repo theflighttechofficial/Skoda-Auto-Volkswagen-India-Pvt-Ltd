@@ -2,17 +2,44 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-    <title>Škoda Auto Volkswagen India Pvt. Ltd. | History, VW Group & Lineup Showcase</title>
-    <meta name="description" content="Official showcase of Škoda Auto Volkswagen India Pvt. Ltd. featuring Czech Republic history from 1895, Volkswagen Group brand showcase (Audi, Porsche, Lamborghini, Bentley, Bugatti, SEAT, CUPRA, MAN, Scania), vRS Performance, Dyno Performance Graphs, and 260+ Dealership Locator." />
-    <meta property="og:title" content="Škoda Auto Volkswagen India Pvt. Ltd. | History, VW Group & Lineup Showcase" />
-    <meta property="og:description" content="Official showcase of Škoda Auto Volkswagen India Pvt. Ltd. featuring Czech Republic history from 1895, Volkswagen Group brand showcase (Audi, Porsche, Lamborghini, Bentley, Bugatti, SEAT, CUPRA, MAN, Scania), vRS Performance, Dyno Performance Graphs, and 260+ Dealership Locator." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <script>
+      (function () {
+        var t = "light";
+        try { t = localStorage.getItem("theme") || t; } catch (e) {}
+        document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#09090B";
+      })();
+    </script>
+    <title>Škoda Volkswagen Group India Showcase</title>
+    <meta name="description" content="Independent guide to Volkswagen Group brands in India: Škoda, Volkswagen, Audi, Porsche, Lamborghini, Bentley, MAN and Scania. Compare models, prices, engines and safety." />
+    <link rel="canonical" href="/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Škoda Volkswagen Group India Showcase" />
+    <meta property="og:title" content="Škoda Volkswagen Group India Showcase" />
+    <meta property="og:description" content="Independent guide to Volkswagen Group brands in India. Compare models, prices, engines and safety." />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/cars/slavia.jpg" />
+    <meta property="og:image:alt" content="Škoda Slavia sedan" />
+    <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Škoda Volkswagen Group India Showcase" />
+    <meta name="twitter:description" content="Independent guide to Volkswagen Group brands in India. Compare models, prices, engines and safety." />
+    <meta name="twitter:image" content="/cars/slavia.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Škoda Volkswagen Group India Showcase",
+        "description": "Independent enthusiast guide to Volkswagen Group cars, trucks and buses sold in India.",
+        "inLanguage": "en-IN"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

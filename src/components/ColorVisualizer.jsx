@@ -85,19 +85,19 @@ export const ColorVisualizer = ({ brand = "skoda" }) => {
           </div>
           <h2 className="text-2xl font-bold text-white tracking-tight mt-1">
             {isMan
-              ? "Official MAN Truck & Bus Livery Explorer"
+              ? "MAN Truck & Bus Livery Explorer"
               : isScania
-              ? "Official Scania Livery Explorer"
+              ? "Scania Livery Explorer"
               : isBentley
-              ? "Official Bentley Color Explorer"
+              ? "Bentley Color Explorer"
               : isLamborghini
-              ? "Official Lamborghini Color Explorer"
+              ? "Lamborghini Color Explorer"
               : isPorsche
-              ? "Official Porsche Color Explorer"
+              ? "Porsche Color Explorer"
               : isAudi
-                ? "Official Audi Color Explorer"
+                ? "Audi Color Explorer"
                 : isVW
-                  ? "Official Volkswagen Color Explorer"
+                  ? "Volkswagen Color Explorer"
                   : "Official \u0160koda Exterior Color Explorer"}
           </h2>
           <p className="text-sm text-zinc-400">

@@ -110,7 +110,7 @@ export const EnthusiastGarage = () => {
                   </button>
                   <div className="h-32 bg-zinc-950 flex items-center justify-center overflow-hidden">
                     {item.image ? (
-                      <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={item.image} alt={item.name} className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full p-3">
                         <CarSilhouette colorHex={item.heroColorHex || "#a1a1aa"} shape={getBodyShape(item.bodyType)} accentHex={BRAND_HEX[item.brand]} />
@@ -163,7 +163,7 @@ export const EnthusiastGarage = () => {
                   <span className="font-black text-amber-400 text-base">{stats.outrunPercentile}%</span> of typical
                   enthusiast garages.
                 </p>
-                <p className="text-[10px] text-zinc-600 mt-1">
+                <p className="text-[10px] text-zinc-500 mt-1">
                   Simulated estimate based on combined power vs. a typical garage of this size — not a live
                   comparison against other visitors.
                 </p>

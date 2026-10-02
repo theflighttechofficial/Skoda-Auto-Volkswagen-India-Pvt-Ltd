@@ -20,7 +20,7 @@ export const ManLogo = ({
   // dark theme.
   const EmblemSvg = (
     <div
-      className={`${emblemSize} flex-shrink-0 rounded-md bg-white/95 p-1 flex items-center justify-center shadow-md`}
+      className={`${emblemSize} flex-shrink-0 rounded-md bg-[#fff]/95 p-1 flex items-center justify-center shadow-md`}
     >
       <img
         src={manCrest}

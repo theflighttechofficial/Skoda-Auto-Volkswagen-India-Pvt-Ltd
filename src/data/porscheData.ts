@@ -191,7 +191,7 @@ export const ALL_PORSCHE_ENGINES: EngineSpec[] = [
 export const PORSCHE_MODELS: CarModel[] = [
   {
     id: '911-carrera',
-    image: '/cars/porsche-911.jpg',
+    image: '/cars/porsche-911.webp',
     enthusiastNote: 'The 911 has been in continuous production since 1963, longer than any other sports car nameplate in the world, and every generation has kept the same rear-engine layout.',
     name: 'Porsche 911 Carrera',
     badge: 'The Icon, Reimagined Again',
@@ -272,7 +272,7 @@ export const PORSCHE_MODELS: CarModel[] = [
   },
   {
     id: '718-cayman',
-    image: '/cars/porsche-718-cayman.jpg',
+    image: '/cars/porsche-718-cayman.webp',
     enthusiastNote: 'The 718 name is a tribute to Porsche’s original mid-engine 718 race car of 1957–1962, which won the Targa Florio and finished on the podium at Le Mans.',
     name: 'Porsche 718 Cayman',
     badge: 'The Purist’s Sports Car',
@@ -333,7 +333,7 @@ export const PORSCHE_MODELS: CarModel[] = [
   },
   {
     id: 'macan',
-    image: '/cars/porsche-macan.jpg',
+    image: '/cars/porsche-macan.webp',
     enthusiastNote: '"Macan" comes from the Indonesian word for "tiger" — chosen by Porsche to signal a compact SUV with genuine sports-car reflexes, not just a badge exercise.',
     name: 'Porsche Macan',
     badge: 'The Compact SUV That Drives Like a Sports Car',
@@ -413,7 +413,7 @@ export const PORSCHE_MODELS: CarModel[] = [
   },
   {
     id: 'cayenne',
-    image: '/cars/porsche-cayenne.jpg',
+    image: '/cars/porsche-cayenne.webp',
     enthusiastNote: 'When the Cayenne launched in 2002, it was controversial among Porsche purists — but it single-handedly funded the development of later 911 generations and remains the brand’s financial backbone.',
     name: 'Porsche Cayenne',
     badge: 'The SUV That Saved Porsche',
@@ -474,7 +474,7 @@ export const PORSCHE_MODELS: CarModel[] = [
   },
   {
     id: 'panamera',
-    image: '/cars/porsche-panamera.jpg',
+    image: '/cars/porsche-panamera.webp',
     enthusiastNote: 'The Panamera was Porsche’s first-ever full four-door, four-seat model when it launched in 2009 — proof a genuine grand tourer could still carry the crest.',
     name: 'Porsche Panamera',
     badge: 'The Grand Tourer With a Porsche Crest',

@@ -218,7 +218,7 @@ export const DealershipLocator = ({
                     ? "Porsche India (Direct Market Operations)"
                     : "Škoda Auto Volkswagen India Pvt. Ltd. (SAVWIPL)"}
               </span>
-              <span className="text-zinc-600">•</span>
+              <span className="text-zinc-500">•</span>
               <span className="text-xs text-zinc-400">
                 {isAudi
                   ? "Official Audi India Network"
@@ -664,7 +664,7 @@ export const DealershipLocator = ({
         </div>
       ) : (
         <div className="p-12 rounded-3xl bg-zinc-900/50 border border-zinc-800 text-center space-y-3">
-          <MapPin className="w-10 h-10 text-zinc-600 mx-auto" />
+          <MapPin className="w-10 h-10 text-zinc-500 mx-auto" />
           <h4 className="text-lg font-bold text-white">
             No dealerships matched your filter
           </h4>

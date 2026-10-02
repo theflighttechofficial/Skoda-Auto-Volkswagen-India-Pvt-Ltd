@@ -10,7 +10,7 @@ import { SeatLogo } from "./SeatLogo";
 import { ScaniaLogo } from "./ScaniaLogo";
 import { ManLogo } from "./ManLogo";
 
-const BRAND_CARDS = [
+export const BRAND_CARDS = [
   {
     id: "skoda",
     Logo: SkodaLogo,

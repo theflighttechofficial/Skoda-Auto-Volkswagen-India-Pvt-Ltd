@@ -267,7 +267,9 @@ export const AIAdvisor = ({ brand = "skoda", initialPrompt }) => {
         }),
       });
       const data = await res.json();
-      if (data.answer) {
+      if (!res.ok && data.error) {
+        setConversation((prev) => [...prev, { role: "assistant", text: data.error }]);
+      } else if (data.answer) {
         setConversation((prev) => [
           ...prev,
           { role: "assistant", text: data.answer },
@@ -499,6 +501,8 @@ export const AIAdvisor = ({ brand = "skoda", initialPrompt }) => {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           onKeyDown={handleKeyDown}
+          maxLength={500}
+          aria-label="Your question for the AI advisor"
           placeholder={`Ask about ${selectedModel === "All" ? (isMan ? "any MAN truck or bus" : isScania ? "any Scania truck or bus" : isSeat ? "any SEAT model" : isBentley ? "any Bentley model" : isLamborghini ? "any Lamborghini model" : isPorsche ? "any Porsche model" : isAudi ? "any Audi model" : isVW ? "any Volkswagen model" : "any \u0160koda model") : selectedModel}, mileage, comparisons, or safety...`}
           className="flex-1 bg-transparent px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none"
         />

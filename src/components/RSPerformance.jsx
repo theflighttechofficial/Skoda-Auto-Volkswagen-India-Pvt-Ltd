@@ -624,7 +624,7 @@ export const RSPerformance = ({
                 >
                   {car.image && (
                     <div className="w-full h-24 rounded-xl overflow-hidden mb-3 border border-zinc-800/80">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={car.image}
                         alt={car.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -722,7 +722,7 @@ export const RSPerformance = ({
         {/* Hero Photo */}
         {activeModel.image && (
           <div className="relative w-full h-56 sm:h-72 lg:h-96 rounded-2xl overflow-hidden border border-zinc-800 shadow-xl bg-zinc-950">
-            <img
+            <img loading="lazy" decoding="async"
               src={activeModel.image}
               alt={activeModel.name}
               className="absolute inset-0 w-full h-full object-cover object-center"
@@ -1073,7 +1073,7 @@ export const RSPerformance = ({
                   launchState === "staging" || launchState === "launching"
                 }
                 onClick={startStaging}
-                className={`w-full py-4 rounded-xl font-black text-sm uppercase tracking-wider transition-all shadow-xl flex items-center justify-center gap-2 ${launchState === "staging" ? "bg-amber-500 text-black animate-pulse cursor-wait" : launchState === "launching" ? "bg-red-600 text-white cursor-wait animate-pulse" : launchState === "completed" ? "bg-emerald-600 hover:bg-emerald-500 text-white" : "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/60"}`}
+                className={`w-full py-4 rounded-xl font-black text-sm uppercase tracking-wider transition-all shadow-xl flex items-center justify-center gap-2 ${launchState === "staging" ? "bg-amber-500 text-[#000] animate-pulse cursor-wait" : launchState === "launching" ? "bg-red-600 text-white cursor-wait animate-pulse" : launchState === "completed" ? "bg-emerald-600 hover:bg-emerald-500 text-white" : "bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-red-950/60"}`}
               >
                 {launchState === "idle" && (
                   <>

@@ -110,7 +110,7 @@ export const PlatformDetective = () => {
                           ? "bg-emerald-600 text-white border-emerald-500"
                           : isChosen
                             ? "bg-red-950/60 text-red-300 border-red-800"
-                            : "bg-zinc-950 text-zinc-600 border-zinc-800"
+                            : "bg-zinc-950 text-zinc-500 border-zinc-800"
                         : "bg-zinc-950 text-zinc-300 border-zinc-800 hover:border-sky-600 hover:text-white cursor-pointer"
                     }`}
                   >

@@ -165,7 +165,7 @@ export const ALL_AUDI_ENGINES: EngineSpec[] = [
 export const AUDI_MODELS: CarModel[] = [
   {
     id: 'a4',
-    image: '/cars/a4.jpg',
+    image: '/cars/a4.webp',
     enthusiastNote: 'Audi\'s alphanumeric "A" naming system launched in 1994; the A4 directly replaced the Audi 80 nameplate that had run continuously since 1972.',
     name: 'Audi A4',
     badge: 'The Progressive Executive Sedan',
@@ -408,7 +408,7 @@ export const AUDI_MODELS: CarModel[] = [
   },
   {
     id: 'q5',
-    image: '/cars/q5.jpg',
+    image: '/cars/q5.webp',
     enthusiastNote: 'The Q5, launched in 2008, was Audi\'s first-ever compact SUV — built specifically to go head-to-head with the BMW X3.',
     name: 'Audi Q5',
     badge: 'The Benchmark Midsize Luxury SUV',

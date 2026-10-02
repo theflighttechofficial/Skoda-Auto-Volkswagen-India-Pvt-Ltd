@@ -64,6 +64,7 @@ import { LamborghiniLogo } from "./LamborghiniLogo";
 import { BentleyLogo } from "./BentleyLogo";
 import { SeatLogo } from "./SeatLogo";
 import { ScaniaLogo } from "./ScaniaLogo";
+import { ThemeToggle } from "./ThemeToggle";
 import { ManLogo } from "./ManLogo";
 
 // Central per-brand metadata — every brand-specific string/class the header
@@ -700,14 +701,14 @@ export const Header = ({
               <span className={`w-2 h-2 rounded-full inline-block animate-pulse ${accentClasses.dot}`} />
               {meta.corporateLine}
             </span>
-            <span className="text-zinc-600 hidden sm:inline">•</span>
+            <span className="text-zinc-500 hidden sm:inline">•</span>
             <span
               onClick={() => setActiveTab("about")}
               className={`hover:underline hidden sm:inline cursor-pointer font-medium transition-colors ${accentClasses.text}`}
             >
               {meta.foundedLine}
             </span>
-            <span className="text-zinc-600 hidden md:inline">•</span>
+            <span className="text-zinc-500 hidden md:inline">•</span>
             <span className="text-zinc-400 hidden md:inline">{meta.plantLine}</span>
           </div>
           <div className="flex items-center gap-3 text-[10px] flex-wrap">
@@ -853,6 +854,8 @@ export const Header = ({
               <span>{meta.careLine}</span>
             </motion.div>
           </div>
+
+          <ThemeToggle className="w-9 h-9" />
 
           {/* AI Advisor Quick Button for mobile/tablet */}
           <div className="flex lg:hidden">

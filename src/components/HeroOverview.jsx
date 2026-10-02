@@ -535,7 +535,7 @@ export const HeroOverview = ({
       >
         {iconicModel?.image && (
           <>
-            <img
+            <img loading="lazy" decoding="async"
               src={iconicModel.image}
               alt={iconicModel.name}
               className="absolute inset-0 w-full h-full object-cover opacity-25"
@@ -727,7 +727,7 @@ export const HeroOverview = ({
           >
             {currentModel.image && (
               <div className="relative w-full h-56 sm:h-72 lg:h-96 rounded-3xl overflow-hidden border border-zinc-800 shadow-xl bg-zinc-950">
-                <img
+                <img loading="lazy" decoding="async"
                   src={currentModel.image}
                   alt={currentModel.name}
                   className="absolute inset-0 w-full h-full object-cover object-center"
@@ -741,7 +741,7 @@ export const HeroOverview = ({
                   <span className={`text-xs font-bold uppercase tracking-wider ${c.text400}`}>
                     {currentModel.bodyType}
                   </span>
-                  <span className="text-zinc-600">•</span>
+                  <span className="text-zinc-500">•</span>
                   <span className="text-xs text-zinc-400">
                     {currentModel.badge}
                   </span>
@@ -1015,7 +1015,7 @@ export const HeroOverview = ({
                 >
                   {car.image && (
                     <div className="relative w-full h-44 overflow-hidden">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={car.image}
                         alt={car.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

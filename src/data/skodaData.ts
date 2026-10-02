@@ -425,7 +425,7 @@ export const SKODA_MODELS: SkodaModel[] = [
   },
   {
     id: 'slavia',
-    image: '/cars/slavia.jpg',
+    image: '/cars/slavia.webp',
     enthusiastNote: 'Named after the pan-Slavic cultural identity — reviving the spirit of Škoda\'s own pre-war "Slavia" cars built in the 1930s.',
     name: 'Škoda Slavia',
     badge: 'Premium Midsize Sedan',
@@ -1222,7 +1222,7 @@ export const SKODA_MODELS: SkodaModel[] = [
   },
   {
     id: 'laura',
-    image: '/cars/laura.jpg',
+    image: '/cars/laura.webp',
     enthusiastNote: 'Sold as "Laura" exclusively in India while badged "Octavia" everywhere else in the world, after a trademark dispute with an unrelated Indian company.',
     name: 'Škoda Laura',
     badge: 'Enthusiast Hall of Fame Sedan',
@@ -1422,7 +1422,7 @@ export const SKODA_MODELS: SkodaModel[] = [
   },
   {
     id: 'karoq',
-    image: '/cars/karoq-1.jpg',
+    image: '/cars/karoq-1.webp',
     enthusiastNote: '"Karoq" was coined from two Alutiiq (Native Alaskan) words that together translate loosely to "vehicle for the row you sit in" — continuing Škoda\'s Alaskan-inspired SUV naming after the Kodiaq.',
     name: 'Škoda Karoq',
     badge: 'CBU Import Flagship SUV',

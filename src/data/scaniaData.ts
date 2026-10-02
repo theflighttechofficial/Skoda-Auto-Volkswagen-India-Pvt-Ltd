@@ -297,7 +297,7 @@ export const SCANIA_MODELS: CarModel[] = [
   },
   {
     id: 'scania-metrolink',
-    image: '/cars/scania-metrolink.jpg',
+    image: '/cars/scania-metrolink.webp',
     enthusiastNote: 'Several Indian state transport undertakings, including MSRTC’s "Shivneri" and "Ashwamedh" premium services, chose the Metrolink chassis specifically for its Scania Super engine and highway-cruising refinement over long intercity routes.',
     name: 'Scania Metrolink',
     badge: 'The Intercity Coach Bus',

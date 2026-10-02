@@ -146,7 +146,7 @@ export const IndiaGroupMap = ({ onSwitchBrand, onOpenDealershipLocator }) => {
                 </button>
               );
             })}
-            <span className="absolute bottom-2 right-3 text-[9px] text-zinc-600 italic">
+            <span className="absolute bottom-2 right-3 text-[9px] text-zinc-500 italic">
               Stylized layout, not to scale
             </span>
           </div>
@@ -240,7 +240,7 @@ export const IndiaGroupMap = ({ onSwitchBrand, onOpenDealershipLocator }) => {
               >
                 <MapPin className="w-8 h-8 text-zinc-700 mb-3" />
                 <p className="text-sm text-zinc-400 font-medium">Click a state on the map</p>
-                <p className="text-xs text-zinc-600 mt-1">
+                <p className="text-xs text-zinc-500 mt-1">
                   See which Škoda, Volkswagen, Audi, Porsche, Lamborghini, and Bentley outlets are near you
                 </p>
               </motion.div>

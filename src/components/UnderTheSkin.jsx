@@ -193,7 +193,7 @@ export const UnderTheSkin = ({ brand = "skoda", onSwitchBrand }) => {
                       whileHover={{ scale: 1.2, opacity: 1 }}
                     >
                       <span
-                        className={`flex items-center justify-center w-9 h-9 rounded-full border-2 shadow-lg ${isActive ? "bg-white" : "bg-zinc-900/90"}`}
+                        className={`flex items-center justify-center w-9 h-9 rounded-full border-2 shadow-lg ${isActive ? "bg-[#fff]" : "bg-zinc-900/90"}`}
                         style={{ borderColor: accentHex }}
                       >
                         <Icon className="w-4 h-4" style={{ color: isActive ? accentHex : "#d4d4d8" }} />

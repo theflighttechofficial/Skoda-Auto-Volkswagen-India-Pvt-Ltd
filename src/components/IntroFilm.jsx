@@ -1,15 +1,15 @@
 import { useEffect, useRef } from "react";
 
 export const MARQUES = [
-  { id: "skoda", n: "Škoda", c: "#6FE3A0", k: "Passenger cars", m: ["Slavia", "Kushaq", "Kylaq", "Kodiaq", "Octavia vRS", "Superb", "Karoq", "Fabia", "Rapid", "Yeti", "Laura"] },
-  { id: "volkswagen", n: "Volkswagen", c: "#5AA9FF", k: "Passenger cars", m: ["Virtus", "Taigun", "Tiguan", "Golf GTI", "Polo GT TSI", "Vento", "Passat", "Jetta", "Ameo", "T-Roc", "Touareg", "Beetle", "Phaeton"] },
-  { id: "audi", n: "Audi", c: "#FF5468", k: "Premium cars", m: ["A3", "A4", "A6", "A8 L", "Q3", "Q3 Sportback", "Q5", "Q7", "Q8", "RS5 Sportback", "RS Q8"] },
-  { id: "seat", n: "SEAT", c: "#FF8A4C", k: "Passenger cars", m: ["Ibiza", "Arona", "Leon", "Ateca", "Tarraco"] },
-  { id: "porsche", n: "Porsche", c: "#E8C27A", k: "Sports cars", m: ["911 Carrera", "718 Cayman", "Macan", "Cayenne", "Panamera"] },
-  { id: "lamborghini", n: "Lamborghini", c: "#FFD23F", k: "Super sports cars", m: ["Huracán", "Urus", "Revuelto"] },
-  { id: "bentley", n: "Bentley", c: "#7FD1B9", k: "Luxury cars", m: ["Continental GT", "Bentayga", "Flying Spur"] },
-  { id: "man", n: "MAN", c: "#B8C4D6", k: "Trucks and buses", m: ["TGS", "TGX", "Lion's City", "Lion's Coach"] },
-  { id: "scania", n: "Scania", c: "#D7B35B", k: "Trucks and buses", m: ["R 500", "S 730", "Citywide", "Metrolink"] },
+  { id: "skoda", n: "Škoda", c: "var(--mq-skoda)", k: "Passenger cars", m: ["Slavia", "Kushaq", "Kylaq", "Kodiaq", "Octavia vRS", "Superb", "Karoq", "Fabia", "Rapid", "Yeti", "Laura"] },
+  { id: "volkswagen", n: "Volkswagen", c: "var(--mq-volkswagen)", k: "Passenger cars", m: ["Virtus", "Taigun", "Tiguan", "Golf GTI", "Polo GT TSI", "Vento", "Passat", "Jetta", "Ameo", "T-Roc", "Touareg", "Beetle", "Phaeton"] },
+  { id: "audi", n: "Audi", c: "var(--mq-audi)", k: "Premium cars", m: ["A3", "A4", "A6", "A8 L", "Q3", "Q3 Sportback", "Q5", "Q7", "Q8", "RS5 Sportback", "RS Q8"] },
+  { id: "seat", n: "SEAT", c: "var(--mq-seat)", k: "Passenger cars", m: ["Ibiza", "Arona", "Leon", "Ateca", "Tarraco"] },
+  { id: "porsche", n: "Porsche", c: "var(--mq-porsche)", k: "Sports cars", m: ["911 Carrera", "718 Cayman", "Macan", "Cayenne", "Panamera"] },
+  { id: "lamborghini", n: "Lamborghini", c: "var(--mq-lamborghini)", k: "Super sports cars", m: ["Huracán", "Urus", "Revuelto"] },
+  { id: "bentley", n: "Bentley", c: "var(--mq-bentley)", k: "Luxury cars", m: ["Continental GT", "Bentayga", "Flying Spur"] },
+  { id: "man", n: "MAN", c: "var(--mq-man)", k: "Trucks and buses", m: ["TGS", "TGX", "Lion's City", "Lion's Coach"] },
+  { id: "scania", n: "Scania", c: "var(--mq-scania)", k: "Trucks and buses", m: ["R 500", "S 730", "Citywide", "Metrolink"] },
 ];
 
 const CH = [
@@ -21,17 +21,42 @@ const CH = [
 ];
 const TOTAL = 23000;
 
+// Shrinks a one-line element until its text fits its box. Clearing the inline
+// size first lets the stylesheet's responsive size apply before measuring.
+export function fitText(el) {
+  if (!el) return;
+  el.style.fontSize = "";
+  const box = el.clientWidth;
+  const text = el.scrollWidth;
+  if (box > 0 && text > box) {
+    const size = parseFloat(getComputedStyle(el).fontSize);
+    el.style.fontSize = `${Math.floor(size * (box / text) * 0.98)}px`;
+  }
+}
+
+// Shrinks a heading so its longest .h1-line fits, keeping all lines one size.
+export function fitLines(el) {
+  if (!el) return;
+  el.style.fontSize = "";
+  const lines = [...el.querySelectorAll(".h1-line")];
+  const ratio = Math.min(1, ...lines.map((l) => (l.scrollWidth > 0 ? l.clientWidth / l.scrollWidth : 1)));
+  if (ratio < 1) {
+    const size = parseFloat(getComputedStyle(el).fontSize);
+    el.style.fontSize = `${Math.floor(size * ratio * 0.98)}px`;
+  }
+}
+
 // Original generic silhouette, not any real model.
 export function carSVG() {
   return '<svg class="car" viewBox="0 0 600 200" fill="none" aria-hidden="true">'
-    + '<path d="M40 142 L58 112 Q80 100 132 96 L205 70 Q232 58 282 56 L382 58 Q422 60 462 90 L540 102 Q570 108 572 130 L570 146 L520 148 A40 40 0 0 0 440 148 L200 148 A40 40 0 0 0 120 148 L52 148 Q38 147 40 142 Z" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" fill="rgba(255,255,255,.02)"/>'
-    + '<path d="M218 74 Q238 65 282 64 L300 64 L300 94 L196 96 Z M312 64 L376 65 Q406 67 430 92 L312 94 Z" stroke="#5B616B" stroke-width="1.6" fill="rgba(255,255,255,.03)"/>'
-    + '<path d="M70 118 L548 116" stroke="#3A3F48" stroke-width="1.2"/>'
+    + '<path d="M40 142 L58 112 Q80 100 132 96 L205 70 Q232 58 282 56 L382 58 Q422 60 462 90 L540 102 Q570 108 572 130 L570 146 L520 148 A40 40 0 0 0 440 148 L200 148 A40 40 0 0 0 120 148 L52 148 Q38 147 40 142 Z" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" fill="rgba(0,0,0,.02)"/>'
+    + '<path d="M218 74 Q238 65 282 64 L300 64 L300 94 L196 96 Z M312 64 L376 65 Q406 67 430 92 L312 94 Z" stroke="#5B616B" stroke-width="1.6" fill="rgba(0,0,0,.03)"/>'
+    + '<path d="M70 118 L548 116" stroke="var(--edge)" stroke-width="1.2"/>'
     + '<path d="M546 110 L566 114" stroke="var(--amber)" stroke-width="4" stroke-linecap="round"/>'
-    + '<path d="M44 124 L58 122" stroke="#FF5468" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M44 124 L58 122" stroke="#C8102E" stroke-width="4" stroke-linecap="round"/>'
     + '<g class="wheel"><circle cx="160" cy="148" r="30" stroke="var(--white)" stroke-width="2.4" fill="var(--bg)"/><circle cx="160" cy="148" r="13" stroke="#5B616B" stroke-width="1.6"/><path d="M160 122V135M160 161V174M134 148H147M173 148H186" stroke="#5B616B" stroke-width="1.6"/></g>'
     + '<g class="wheel"><circle cx="480" cy="148" r="30" stroke="var(--white)" stroke-width="2.4" fill="var(--bg)"/><circle cx="480" cy="148" r="13" stroke="#5B616B" stroke-width="1.6"/><path d="M480 122V135M480 161V174M454 148H467M493 148H506" stroke="#5B616B" stroke-width="1.6"/></g>'
-    + '<path d="M20 182 H580" stroke="#2A2E35" stroke-width="2"/>'
+    + '<path d="M20 182 H580" stroke="var(--text)" stroke-width="2"/>'
     + "</svg>";
 }
 
@@ -42,26 +67,26 @@ function ticks() {
     const x1 = cx + Math.sin(a) * 160, y1 = cy - Math.cos(a) * 160, x2 = cx + Math.sin(a) * 140, y2 = cy - Math.cos(a) * 140;
     const tx = cx + Math.sin(a) * 116, ty = cy - Math.cos(a) * 116 + 6;
     const red = v >= 7;
-    out += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${red ? "#FF5468" : "#8C929C"}" stroke-width="3"/>`
-      + `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" fill="${red ? "#FF5468" : "#E8E6E1"}" style="font:600 18px var(--mono)">${v}</text>`;
+    out += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${red ? "#C8102E" : "#8C929C"}" stroke-width="3"/>`
+      + `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" fill="${red ? "#C8102E" : "var(--text)"}" style="font:600 18px var(--mono)">${v}</text>`;
   }
   return out;
 }
 
 function grid() {
   let g = "";
-  for (let y = 40; y <= 300; y += 52) g += `<path d="M40 ${y}H600" stroke="#1D2127"/>`;
-  for (let x = 40; x <= 600; x += 70) g += `<path d="M${x} 20V300" stroke="#1D2127"/>`;
-  return g + '<path d="M40 20V300H600" stroke="#3A3F48"/>';
+  for (let y = 40; y <= 300; y += 52) g += `<path d="M40 ${y}H600" stroke="var(--panel)"/>`;
+  for (let x = 40; x <= 600; x += 70) g += `<path d="M${x} 20V300" stroke="var(--panel)"/>`;
+  return g + '<path d="M40 20V300H600" stroke="var(--edge)"/>';
 }
 
 function sceneHTML(i) {
   if (i === 0) {
     return '<div class="ign">'
       + '<svg class="gauge" viewBox="0 0 400 400" aria-hidden="true">'
-      + '<path d="M73 327 A180 180 0 1 1 327 327" fill="none" stroke="#23272E" stroke-width="10" stroke-linecap="round"/>'
+      + '<path d="M73 327 A180 180 0 1 1 327 327" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>'
       + '<path d="M73 327 A180 180 0 1 1 327 327" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" style="--len:950;stroke-dasharray:950;animation:vwi-draw 1s cubic-bezier(.6,0,.3,1) .3s both"/>'
-      + '<path d="M296 104 A180 180 0 0 1 327 327" fill="none" stroke="#FF5468" stroke-width="10" stroke-linecap="round" style="animation:vwi-fade .4s ease 1.1s both"/>'
+      + '<path d="M296 104 A180 180 0 0 1 327 327" fill="none" stroke="#C8102E" stroke-width="10" stroke-linecap="round" style="animation:vwi-fade .4s ease 1.1s both"/>'
       + ticks()
       + '<g class="needle"><path d="M200 200 L200 52" stroke="var(--white)" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="200" r="12" fill="var(--white)"/></g>'
       + '<text x="200" y="262" text-anchor="middle" fill="#8C929C" style="font:500 14px var(--mono)">× 1000 rpm</text>'
@@ -108,7 +133,7 @@ function sceneHTML(i) {
     + '<div class="t-line acc"><span style="animation-delay:.4s">VOLKSWAGEN</span></div>'
     + '<div class="t-line"><span style="animation-delay:.6s">GROUP INDIA</span></div>'
     + '<div class="rule"></div>'
-    + '<div class="chain">' + steps.map((s, k) => (k ? `<i style="animation:vwi-fade .3s ease ${1.3 + k * 0.28}s both">→</i>` : "") + `<span style="animation-delay:${1.4 + k * 0.28}s">${s}</span>`).join("") + "</div>"
+    + '<div class="chain">' + steps.map((s, k) => (k ? `<i style="animation:vwi-fade .3s ease ${1.3 + k * 0.28}s both">/</i>` : "") + `<span style="animation-delay:${1.4 + k * 0.28}s">${s}</span>`).join("") + "</div>"
     + "</div>";
 }
 
@@ -133,6 +158,7 @@ export const IntroFilm = ({ onDone }) => {
     };
     function build(i) {
       sceneEl.innerHTML = sceneHTML(i);
+      sceneEl.querySelectorAll(".t-line span").forEach(fitText);
       live = {
         name: sceneEl.querySelector("[data-live=name]"),
         kind: sceneEl.querySelector("[data-live=kind]"),
@@ -148,6 +174,7 @@ export const IntroFilm = ({ onDone }) => {
         if (live.name.textContent !== m.n) {
           live.name.textContent = m.n;
           live.kind.textContent = m.k;
+          fitText(live.name);
           setAccent(m.c);
         }
         live.dots.forEach((d, k) => d.classList.toggle("lit", k <= j));
@@ -161,7 +188,9 @@ export const IntroFilm = ({ onDone }) => {
       }
     }
     function frame(now) {
-      const dt = Math.min(now - last, 100);
+      // rAF timestamps can predate performance.now() taken at setup, so clamp
+      // negative deltas; a negative t has no chapter and would crash the lookup.
+      const dt = Math.max(0, Math.min(now - last, 100));
       last = now;
       t += dt;
       if (t >= TOTAL) return finish();
@@ -178,9 +207,17 @@ export const IntroFilm = ({ onDone }) => {
     const skipBtn = root.querySelector("[data-act=skip]");
     skipBtn.addEventListener("click", finish);
 
+    const refit = () => {
+      fitText(live.name);
+      sceneEl.querySelectorAll(".t-line span").forEach(fitText);
+    };
+    window.addEventListener("resize", refit);
+    document.fonts?.ready.then(refit);
+
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("resize", refit);
       skipBtn.removeEventListener("click", finish);
     };
   }, []);

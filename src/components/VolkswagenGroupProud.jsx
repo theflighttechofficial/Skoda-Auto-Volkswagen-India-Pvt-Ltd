@@ -93,7 +93,7 @@ export const VolkswagenGroupProud = ({
               <span className="text-emerald-400 font-bold text-xs uppercase tracking-widest">
                 Heritage & Collective Power
               </span>
-              <span className="text-zinc-600">•</span>
+              <span className="text-zinc-500">•</span>
               <span className="text-zinc-400 text-xs font-medium">
                 Headquartered in Wolfsburg, Germany
               </span>

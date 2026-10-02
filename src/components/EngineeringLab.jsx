@@ -66,7 +66,7 @@ function TurboSim() {
             transition={{ duration: Math.max(0.15, 2 - spoolPct / 60), repeat: Infinity, ease: "linear" }}
           />
           <div className="absolute inset-4 rounded-full bg-zinc-900 border border-zinc-700 flex items-center justify-center">
-            <Wind className={`w-10 h-10 ${inBoost ? "text-emerald-400" : "text-zinc-600"}`} />
+            <Wind className={`w-10 h-10 ${inBoost ? "text-emerald-400" : "text-zinc-500"}`} />
           </div>
         </div>
         <div className="w-full">

@@ -155,7 +155,7 @@ export const LAMBORGHINI_MODELS: CarModel[] = [
         ],
         exteriorHighlights: ['20-inch center-lock wheels', 'Massive fixed rear wing', 'Racing livery graphics package'],
         interiorHighlights: ['Full carbon-fibre bucket seats', 'Roll-cage pre-installation', 'Alcantara-wrapped dashboard'],
-        badgeColor: 'bg-yellow-600 text-black'
+        badgeColor: 'bg-yellow-600 text-[#000]'
       }
     ],
     colors: [
@@ -217,7 +217,7 @@ export const LAMBORGHINI_MODELS: CarModel[] = [
         ],
         exteriorHighlights: ['21-/22-inch alloy wheels', 'Hexagonal LED headlights', 'Quad exhaust tailpipes'],
         interiorHighlights: ['Full leather upholstery', 'Diamond-quilted seat stitching', 'Ambient lighting package'],
-        badgeColor: 'bg-yellow-600 text-black'
+        badgeColor: 'bg-yellow-600 text-[#000]'
       },
       {
         id: 'urus-performante',
@@ -297,7 +297,7 @@ export const LAMBORGHINI_MODELS: CarModel[] = [
         ],
         exteriorHighlights: ['21-/22-inch forged wheels', 'Hexagonal Y-shaped LED lighting signature', 'Active rear wing and diffuser'],
         interiorHighlights: ['Full carbon-fibre bucket seats', 'Alcantara-wrapped cockpit', 'Digital instrument cluster with hybrid power readouts'],
-        badgeColor: 'bg-yellow-600 text-black'
+        badgeColor: 'bg-yellow-600 text-[#000]'
       }
     ],
     colors: [

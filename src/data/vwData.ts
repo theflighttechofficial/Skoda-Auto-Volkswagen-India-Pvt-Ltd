@@ -621,7 +621,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'tiguan',
-    image: '/cars/2022-volkswagen-tiguan-1-1280x720.jpg',
+    image: '/cars/2022-volkswagen-tiguan-1-1280x720.webp',
     enthusiastNote: 'Tiguan is a portmanteau of the German words for "tiger" and "leguan" (iguana) — the winning entry from a public magazine naming poll in 2006.',
     name: 'Volkswagen Tiguan',
     badge: 'Executive 4MOTION SUV',
@@ -785,7 +785,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'polo-legend',
-    image: '/cars/2020_Volkswagen_Polo_GT_TSI_-India-_front_view.png',
+    image: '/cars/2020_Volkswagen_Polo_GT_TSI_-India-_front_view.webp',
     enthusiastNote: 'Continuing Volkswagen\'s sport-themed naming tradition, the Polo is named after the sport of polo — much like the Golf takes its name from golf.',
     name: 'Volkswagen Polo & GT TSI',
     badge: 'Enthusiast Hall of Fame',
@@ -905,7 +905,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'jetta',
-    image: '/cars/jetta.jpg',
+    image: '/cars/jetta.webp',
     enthusiastNote: 'Jetta takes its name from the jet stream, continuing Volkswagen\'s 1970s–80s tradition of naming cars after winds and weather (Golf, Scirocco, Passat).',
     name: 'Volkswagen Jetta',
     badge: 'Enthusiast Hall of Fame Sedan',
@@ -1005,7 +1005,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'passat',
-    image: '/cars/passat.jpg',
+    image: '/cars/passat.webp',
     enthusiastNote: 'Passat is German for "trade wind" — part of the same wind-themed Volkswagen naming family as the Scirocco and Bora.',
     name: 'Volkswagen Passat',
     badge: 'Enthusiast Hall of Fame Executive Sedan',
@@ -1106,7 +1106,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'beetle',
-    image: '/cars/bettle.jpg',
+    image: '/cars/bettle.webp',
     enthusiastNote: 'Ferdinand Porsche engineered the Beetle\'s timeless silhouette, which went on to become the best-selling single car platform in automotive history.',
     name: 'Volkswagen Beetle',
     badge: 'CBU Import Icon',
@@ -1248,7 +1248,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'phaeton',
-    image: '/cars/phaeton.jpg',
+    image: '/cars/phaeton.webp',
     enthusiastNote: 'Named after Phaethon, the mythological son of the Greek sun god Helios, the Phaeton was Volkswagen\'s audacious first attempt at a Mercedes S-Class rival.',
     name: 'Volkswagen Phaeton',
     badge: 'Ultra-Luxury Flagship Sedan',
@@ -1308,7 +1308,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'vento',
-    image: '/cars/volkswagen-vento-tdi-dsg-1.jpg',
+    image: '/cars/volkswagen-vento-tdi-dsg-1.webp',
     enthusiastNote: 'Vento is Italian for "wind" — yet another entry in Volkswagen\'s decades-spanning wind-themed naming convention.',
     name: 'Volkswagen Vento',
     badge: 'Enthusiast Hall of Fame Sedan',
@@ -1508,7 +1508,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 't-roc',
-    image: '/cars/t-roc.jpg',
+    image: '/cars/t-roc.webp',
     enthusiastNote: 'T-Roc blends "Roc", a mythical bird of prey from Arabian folklore, with the "T" prefix shared across Volkswagen\'s SUV lineup.',
     name: 'Volkswagen T-Roc',
     badge: 'CBU Import Compact SUV',
@@ -1571,7 +1571,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'polo-gti',
-    image: '/cars/2020_Volkswagen_Polo_GT_TSI_-India-_front_view.png',
+    image: '/cars/2020_Volkswagen_Polo_GT_TSI_-India-_front_view.webp',
     enthusiastNote: 'Volkswagen didn\'t build an official Polo GTI until 1998 — over two decades after the original Golf GTI proved the hot-hatch formula could work.',
     name: 'Volkswagen Polo GTI',
     badge: 'CBU Enthusiast Hot Hatch Icon',
@@ -1632,7 +1632,7 @@ export const VW_MODELS: CarModel[] = [
   },
   {
     id: 'jetta-gli',
-    image: '/cars/jetta.jpg',
+    image: '/cars/jetta.webp',
     enthusiastNote: 'The GLI badge — "Gran Luxe Injection" — has run on the Jetta since 1983, making it Volkswagen\'s longest continuously-produced sports sedan nameplate. It is included here purely as a global enthusiast reference — Volkswagen does not officially sell the Jetta GLI in India.',
     notSoldInIndia: true,
     name: 'Volkswagen Jetta GLI',

@@ -184,7 +184,7 @@ export const VariantExplorer = ({ brand = "skoda", initialModelId }) => {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 text-xs shadow-md"
       >
         <div className="flex items-center gap-3">
-          <img
+          <img loading="lazy" decoding="async"
             src={currentModel.image}
             alt={currentModel.name}
             className="w-16 h-11 object-cover rounded-lg border border-zinc-700 shrink-0"
@@ -192,7 +192,7 @@ export const VariantExplorer = ({ brand = "skoda", initialModelId }) => {
           <span className="font-bold text-white text-sm">
             {currentModel.name}
           </span>
-          <span className="text-zinc-600 hidden sm:inline">•</span>
+          <span className="text-zinc-500 hidden sm:inline">•</span>
           <span className="text-zinc-300 hidden sm:inline">{currentModel.tagline}</span>
         </div>
         <div className={`flex items-center gap-3 font-medium ${c.text400}`}>

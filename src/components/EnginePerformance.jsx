@@ -253,7 +253,7 @@ export const EnginePerformance = ({ brand = "skoda", onViewDynoGraphs }) => {
                     >
                       {selectedEngine.fuelType} Turbocharged Powertrain
                     </span>
-                    <span className="text-zinc-600">•</span>
+                    <span className="text-zinc-500">•</span>
                     <span className="text-xs text-zinc-400">
                       {selectedEngine.displacement}
                     </span>
