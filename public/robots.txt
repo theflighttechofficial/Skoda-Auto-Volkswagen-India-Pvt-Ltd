@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skoda-auto-volkswagen-india-pvt-ltd.vercel.app/sitemap.xml

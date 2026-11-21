@@ -74,7 +74,7 @@ function setMeta(attr, key, content) {
 
 export function applyHead(route) {
   let title = SITE_NAME;
-  let desc = "Independent guide to Volkswagen Group brands in India: Škoda, Volkswagen, Audi, Porsche, Lamborghini, Bentley, MAN and Scania. Compare models, prices, engines and safety.";
+  let desc = "Independent guide to Volkswagen Group brands in India: Škoda, VW, Audi, Porsche, Lamborghini, Bentley, MAN and Scania. Compare models, prices and safety.";
   if (route.kind === "app") {
     const brand = BRAND_NAMES[route.brand];
     const meta = TAB_META[route.tab];
