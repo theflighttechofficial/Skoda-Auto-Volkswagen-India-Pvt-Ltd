@@ -593,7 +593,7 @@ export interface AskSkodaAIParams {
 
 /**
  * Resolves a Škoda/Volkswagen/Audi AI Advisor answer: tries Gemini when an
- * API key is configured (with a hard 6s timeout), and otherwise — or on any
+ * API key is configured (with a hard 9s timeout), and otherwise — or on any
  * failure — falls back to the built-in knowledge-base responder so the
  * advisor never surfaces a hard error to the user.
  */
@@ -1006,12 +1006,14 @@ INSTRUCTIONS:
 
   try {
     const generatePromise = ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
       contents: `${systemPrompt}\n\nUser Question: "${question}"`,
+      config: { thinkingConfig: { thinkingLevel: "low" as any } },
     });
 
+    // Stays under Vercel's 10s default function limit.
     const timeoutPromise = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error("AI generation timeout")), 6000)
+      setTimeout(() => reject(new Error("AI generation timeout")), 9000)
     );
 
     const response: any = await Promise.race([generatePromise, timeoutPromise]);
