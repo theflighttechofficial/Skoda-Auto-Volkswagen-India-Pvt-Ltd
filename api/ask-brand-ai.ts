@@ -1,1 +1,1 @@
-export { default } from "./ask-skoda-ai";
+export { default } from "./ask-skoda-ai.js";

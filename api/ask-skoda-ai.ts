@@ -1,5 +1,5 @@
-import { getSkodaAIAnswer } from "./_lib/ai";
-import { clientIp, isRateLimited, MAX_QUESTION_LENGTH } from "./_lib/limit";
+import { getSkodaAIAnswer } from "./_lib/ai.js";
+import { clientIp, isRateLimited, MAX_QUESTION_LENGTH } from "./_lib/limit.js";
 
 // Vercel Node.js serverless function — handles the AI Advisor endpoint
 // used by all three brands (Škoda, Volkswagen, Audi). Kept framework-free
