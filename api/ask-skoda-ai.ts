@@ -1,4 +1,4 @@
-import { getSkodaAIAnswer } from "./_lib/ai.js";
+import { getSkodaAIAnswer, type AnswerMeta } from "./_lib/ai.js";
 import { clientIp, isRateLimited, MAX_QUESTION_LENGTH } from "./_lib/limit.js";
 
 // Vercel Node.js serverless function — handles the AI Advisor endpoint
@@ -27,8 +27,9 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
-    const answer = await getSkodaAIAnswer({ question, model, variant, engine, brand });
-    res.status(200).json({ answer });
+    const meta: AnswerMeta = {};
+    const answer = await getSkodaAIAnswer({ question, model, variant, engine, brand }, meta);
+    res.status(200).json({ answer, source: meta.source, reason: meta.reason });
   } catch (err) {
     console.error("AI Advisor handler error:", err);
     res.status(500).json({ error: "Something went wrong generating a response." });

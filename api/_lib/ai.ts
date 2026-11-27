@@ -597,7 +597,12 @@ export interface AskSkodaAIParams {
  * failure — falls back to the built-in knowledge-base responder so the
  * advisor never surfaces a hard error to the user.
  */
-export async function getSkodaAIAnswer(params: AskSkodaAIParams): Promise<string> {
+export interface AnswerMeta {
+  source?: "gemini" | "fallback";
+  reason?: string;
+}
+
+export async function getSkodaAIAnswer(params: AskSkodaAIParams, meta: AnswerMeta = {}): Promise<string> {
   const { question, model, variant, engine } = params;
   const userBrand = params.brand || (question.toLowerCase().includes('man tgs') || question.toLowerCase().includes('man tgx') || question.toLowerCase().includes('tipmatic') || question.toLowerCase().includes('pithampur') || question.toLowerCase().includes("lion's city") || question.toLowerCase().includes("lion's coach") ? 'man' : question.toLowerCase().includes('scania') || question.toLowerCase().includes('opticruise') || question.toLowerCase().includes('narsapura') || question.toLowerCase().includes('citywide') || question.toLowerCase().includes('metrolink') ? 'scania' : question.toLowerCase().includes('seat') || question.toLowerCase().includes('ibiza') || question.toLowerCase().includes('arona') || question.toLowerCase().includes('ateca') || question.toLowerCase().includes('tarraco') || question.toLowerCase().includes('cupra') ? 'seat' : question.toLowerCase().includes('bentley') || question.toLowerCase().includes('continental gt') || question.toLowerCase().includes('bentayga') || question.toLowerCase().includes('flying spur') ? 'bentley' : question.toLowerCase().includes('lamborghini') || question.toLowerCase().includes('huracan') || question.toLowerCase().includes('urus') || question.toLowerCase().includes('revuelto') ? 'lamborghini' : question.toLowerCase().includes('porsche') || question.toLowerCase().includes('pdk') || question.toLowerCase().includes('911') ? 'porsche' : question.toLowerCase().includes('audi') || question.toLowerCase().includes('quattro') || question.toLowerCase().includes('tfsi') ? 'audi' : question.toLowerCase().includes('volkswagen') || question.toLowerCase().includes('virtus') || question.toLowerCase().includes('taigun') || question.toLowerCase().includes('tiguan') || question.toLowerCase().includes('golf') ? 'volkswagen' : 'skoda');
   const isVW = userBrand === 'volkswagen';
@@ -611,6 +616,8 @@ export async function getSkodaAIAnswer(params: AskSkodaAIParams): Promise<string
 
   const ai = getGeminiClient();
   if (!ai) {
+    meta.source = "fallback";
+    meta.reason = "GEMINI_API_KEY is not set";
     return generateSmartSkodaResponse(question, model, engine, userBrand);
   }
 
@@ -1008,9 +1015,17 @@ INSTRUCTIONS:
     );
 
     const response: any = await Promise.race([generatePromise, timeoutPromise]);
-    return response.text || generateSmartSkodaResponse(question, model, engine, userBrand);
+    if (response.text) {
+      meta.source = "gemini";
+      return response.text;
+    }
+    meta.source = "fallback";
+    meta.reason = "Gemini returned an empty response";
+    return generateSmartSkodaResponse(question, model, engine, userBrand);
   } catch (err) {
     console.error("AI Generation error:", err);
+    meta.source = "fallback";
+    meta.reason = String((err as any)?.message || err).slice(0, 300);
     // Seamlessly fallback to the built-in knowledge response on any network or API issue
     return generateSmartSkodaResponse(question, model, engine, userBrand);
   }
