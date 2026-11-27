@@ -593,7 +593,7 @@ export interface AskSkodaAIParams {
 
 /**
  * Resolves a Škoda/Volkswagen/Audi AI Advisor answer: tries Gemini when an
- * API key is configured (with a hard 9s timeout), and otherwise — or on any
+ * API key is configured (with fallback models and a 25s budget), and otherwise — or on any
  * failure — falls back to the built-in knowledge-base responder so the
  * advisor never surfaces a hard error to the user.
  */
@@ -1004,31 +1004,44 @@ INSTRUCTIONS:
 - Keep length to 2-4 well-structured paragraphs or bulleted sections.
 - User Context: Model=${model || 'All'}, Variant=${variant || 'General'}, Engine=${engine || 'All'}.`;
 
-  try {
-    const generatePromise = ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || "gemini-3.8-flash",
-      contents: `${systemPrompt}\n\nUser Question: "${question}"`,
-      config: { thinkingConfig: { thinkingLevel: "low" as any } },
-    });
+  // Try each model in turn: a retired (404) or overloaded (503) model, or a
+  // slow one, moves on to the next. The whole loop stays inside the 30s
+  // maxDuration set for api/ functions in vercel.json.
+  const models = [
+    process.env.GEMINI_MODEL || "gemini-3.8-flash",
+    "gemini-flash-latest",
+    "gemini-flash-lite-latest",
+  ];
+  const deadline = Date.now() + 25000;
+  const reasons: string[] = [];
 
-    // Stays under Vercel's 10s default function limit.
-    const timeoutPromise = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error("AI generation timeout")), 9000)
-    );
+  for (const geminiModel of models) {
+    const remaining = deadline - Date.now();
+    if (remaining < 2000) break;
+    try {
+      const generatePromise = ai.models.generateContent({
+        model: geminiModel,
+        contents: `${systemPrompt}\n\nUser Question: "${question}"`,
+      });
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("AI generation timeout")), Math.min(12000, remaining))
+      );
 
-    const response: any = await Promise.race([generatePromise, timeoutPromise]);
-    if (response.text) {
-      meta.source = "gemini";
-      return response.text;
+      const response: any = await Promise.race([generatePromise, timeoutPromise]);
+      if (response.text) {
+        meta.source = "gemini";
+        meta.reason = undefined;
+        return response.text;
+      }
+      reasons.push(`${geminiModel}: empty response`);
+    } catch (err) {
+      console.error(`AI Generation error (${geminiModel}):`, err);
+      reasons.push(`${geminiModel}: ${String((err as any)?.message || err).slice(0, 160)}`);
     }
-    meta.source = "fallback";
-    meta.reason = "Gemini returned an empty response";
-    return generateSmartSkodaResponse(question, model, engine, userBrand);
-  } catch (err) {
-    console.error("AI Generation error:", err);
-    meta.source = "fallback";
-    meta.reason = String((err as any)?.message || err).slice(0, 300);
-    // Seamlessly fallback to the built-in knowledge response on any network or API issue
-    return generateSmartSkodaResponse(question, model, engine, userBrand);
   }
+
+  // Seamlessly fallback to the built-in knowledge response on any network or API issue
+  meta.source = "fallback";
+  meta.reason = reasons.join(" || ").slice(0, 600);
+  return generateSmartSkodaResponse(question, model, engine, userBrand);
 }
